@@ -2,7 +2,7 @@
 <!-- <p align="center"><img src="assets/amdor_logo.png" width="180" alt="AMDOR Analytics"></p> -->
 
 # Hospital Readmission Risk Prediction
-### AMDOR Analytics Programme 03 · Data Science track
+### AMDOR Analytics · Data Science track
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-455F51)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-pipeline-63A537)

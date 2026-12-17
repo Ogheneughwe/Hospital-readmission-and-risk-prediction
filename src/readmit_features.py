@@ -1,4 +1,4 @@
-"""Feature engineering for the AMDOR Programme 03 readmission model.
+"""Feature engineering for the AMDOR Analytics hospital readmission model.
 
 Used inside the saved sklearn Pipeline, so training and API inference apply
 exactly the same transformation to raw encounter fields.

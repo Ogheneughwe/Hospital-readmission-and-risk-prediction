@@ -1,4 +1,4 @@
-# Model card: AMDOR Programme 03 readmission risk (p03-ds-v1.0)
+# Model card: AMDOR Analytics hospital readmission risk (p03-ds-v1.0)
 
 ## Overview
 | Item | Detail |
@@ -9,7 +9,7 @@
 | Pipeline | `readmit_features.build_features` → median impute and scale numerics → one-hot (rare levels < 50 grouped) → XGBoost |
 | Artefact | `outputs/models/readmission_pipeline.joblib` and `model_config.json` (threshold, allowed values, ranges) |
 | Threshold | 0.16 (minimum cost on training out-of-fold predictions at an assumed 5 : 1 missed : extra-call cost) |
-| Owner | Data Science track, AMDOR Programme 03 |
+| Owner | Data Science track, AMDOR Analytics |
 
 ## Intended use
 * **For:** a learning prototype showing how a readmission-risk estimate could help prioritise post-discharge follow-up, served through the AI Engineering API.
