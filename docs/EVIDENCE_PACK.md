@@ -1,5 +1,7 @@
 # Individual evidence pack: Ogheneughwe Godwin AKISE (Data Science track)
 
+**AMDOR Analytics** · Hospital Readmission Risk Prediction
+
 > Fill in the **Owned component** once the track lead assigns it on Monday. This repo contains the full DS pipeline. Mark below which section is mine and which parts I reviewed or integrated from teammates.
 
 ## Owned component
@@ -28,3 +30,5 @@
 | Diagnosis grouping | Implemented the ICD-9 mapping | Data Analytics to confirm it matches A7 |
 | Curated data | Consumer | Data Engineering (owner) |
 | API contract | Drafted the DS side | AI Engineering (owner of routes and UI) |
+
+All hand-offs sent and received are tracked in [HANDOFFS.md](HANDOFFS.md).

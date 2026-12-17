@@ -1,4 +1,6 @@
-# Step-by-step guide (Data Science track)
+# AMDOR Analytics step-by-step guide (Data Science track)
+
+**AMDOR Analytics** · Hospital Readmission Risk Prediction
 
 ## 1. Colab setup (10 minutes)
 1. Upload `notebooks/Hospital_Readmission_DS_Pipeline.ipynb` to Colab (File, then Upload notebook).
@@ -16,6 +18,8 @@
 | **Wed: Integrate** | Re-run on curated v1.0. Compare candidates. Peer-review another DS intern's notebook | Reconcile counts with Data Analytics KPI checkpoints | "Candidates compared on the same split. Reviewed X's notebook (2 comments). Counts reconcile with DE v1.0." |
 | **Thu: Test** | Freeze model and threshold by midday. Test `predict.py` inside AI Engineering's API. Rehearse | Final model package by midday | "Model frozen (readmission-ds-v1.0). End-to-end call works. Fixed Y." |
 | **Fri: Demo** | Individual contribution round plus the DS section of the shared demo | Final evidence pack and work log | Submit the checklist below |
+
+Every hand-off, its due date and a ready-to-send message are in [HANDOFFS.md](HANDOFFS.md).
 
 ## 3. Rubric map
 | Assessment area | Where the evidence is |

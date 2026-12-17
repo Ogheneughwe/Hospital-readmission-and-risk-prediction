@@ -12,7 +12,7 @@
 | Owner | Data Science track, AMDOR Analytics |
 
 ## Intended use
-* **For:** a learning prototype showing how a readmission-risk estimate could help prioritise post-discharge follow-up, served through the AI Engineering API.
+* **For:** an AMDOR Analytics learning prototype showing how a readmission-risk estimate could help prioritise post-discharge follow-up, served through the AI Engineering API.
 * **Not for:** diagnosis, treatment or any clinical decision about a real patient. Not for patients discharged to hospice or who died (excluded from scope; the API rejects them).
 
 ## Data

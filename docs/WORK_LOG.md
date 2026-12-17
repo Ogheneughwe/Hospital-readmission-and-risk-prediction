@@ -1,5 +1,7 @@
 # Work log: Ogheneughwe Godwin AKISE, Data Science track
 
+**AMDOR Analytics** · Hospital Readmission Risk Prediction
+
 Each day's entry is drafted from the brief's day plan. At the end of each day, change the status to **Done**, edit anything that went differently, and add names to the hand-offs.
 
 | Day | Status | Work completed | Decisions made | Tools | Blockers | Hand-offs / collaboration |
@@ -10,6 +12,8 @@ Each day's entry is drafted from the brief's day plan. At the end of each day, c
 | Wed: Integrate | Planned | Re-ran on curated v1.0 and compared candidate models. Peer-reviewed another DS intern's notebook | Selected the model by CV PR-AUC (simplest within one standard error). Agreed the exclusions with Data Engineering | scikit-learn, XGBoost | Reconciling row counts with v1.0 | Reconciled counts with Data Analytics KPI checkpoints. Gave peer-review comments |
 | Thu: Test | Planned | Froze the final model and threshold. Tested `predict.py` with the AI Engineering API. Logged defects and fixes | Froze threshold 0.16 (or the agreed value) and model version readmission-ds-v1.0 | joblib, Python, API test calls | Version match between my environment and the API | Final model, preprocessing and threshold to AI Engineering by midday. Joined the end-to-end rehearsal |
 | Fri: Demo | Planned | Presented my component in the individual contribution round. Contributed DS slides to the shared demo | Final limitations and next steps agreed with the DS track | PowerPoint, GitHub | None expected | Final evidence pack and work log handed in to the track lead |
+
+Hand-off details and ready-to-send messages are in [HANDOFFS.md](HANDOFFS.md).
 
 ## Open decisions to agree with the DS track
 1. Exclude the 2,423 expired or hospice encounters? (needs Data Engineering too)

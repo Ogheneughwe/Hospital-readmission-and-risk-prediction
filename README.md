@@ -10,7 +10,7 @@
 ![Colab](https://img.shields.io/badge/Google%20Colab-ready-63A537)
 ![Status](https://img.shields.io/badge/status-learning%20prototype-A6A6A6)
 
-> **Prototype disclaimer.** This is a learning and research prototype. Its outputs describe statistical associations in historical data. It is **not** a clinical decision-making tool and must not be used for diagnosis, treatment or clinical instruction.
+> **Prototype disclaimer.** This is an AMDOR Analytics learning and research prototype. Its outputs describe statistical associations in historical data. It is **not** a clinical decision-making tool and must not be used for diagnosis, treatment or clinical instruction.
 
 This repo holds the Data Science track's pipeline for estimating, at discharge, whether a diabetes inpatient encounter is associated with a readmission **within 30 days**. It uses `diabetic_data.csv` (101,766 encounters, 49 columns, 71,518 patients) and plugs into the Data Engineering curated dataset and the AI Engineering API.
 
@@ -64,11 +64,11 @@ src/             readmit_features.py (feature builder used inside the saved mode
 outputs/         figures/, models/, metrics.json, confidence_intervals.csv, experiment_table.csv,
                  cv_folds.csv, threshold_table.csv, fairness.csv, permutation_importance.csv,
                  time_order_check.csv, input_schema.json, sample_request.json, sample_response.json
-docs/            API_CONTRACT.md, WORK_LOG.md, EVIDENCE_PACK.md, STEP_BY_STEP_GUIDE.md
+docs/            HANDOFFS.md, API_CONTRACT.md, WORK_LOG.md, EVIDENCE_PACK.md, STEP_BY_STEP_GUIDE.md
 report/          shared technical report section (to come)
 presentation/    DS slides for the shared deck (to come)
 assets/          logo and images
-MODEL_CARD.md    requirements.txt
+MODEL_CARD.md    requirements.txt    requirements-inference.txt (exact versions for the API)
 ```
 
 ## How to run
@@ -112,4 +112,4 @@ Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J.,
 **Ogheneughwe Godwin AKISE**, Data Science intern, AMDOR Analytics
 [GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe)
 
-*My contribution:* see [docs/EVIDENCE_PACK.md](docs/EVIDENCE_PACK.md). The Data Science component I own is marked there, and joint work names each contributor's role.
+*My contribution:* see [docs/EVIDENCE_PACK.md](docs/EVIDENCE_PACK.md). *Hand-offs to other tracks:* see [docs/HANDOFFS.md](docs/HANDOFFS.md). The Data Science component I own is marked there, and joint work names each contributor's role.

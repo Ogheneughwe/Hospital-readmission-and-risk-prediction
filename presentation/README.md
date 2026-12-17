@@ -1,1 +1,1 @@
-DS slides for the shared deck go here.
+AMDOR Analytics: the Data Science slides for the shared deck go here.

@@ -1,7 +1,9 @@
-# API contract: Data Science → AI Engineering (draft v1.0)
+# AMDOR Analytics API contract: Data Science → AI Engineering (draft v1.0)
+
+**AMDOR Analytics** · Hospital Readmission Risk Prediction
 
 **Status:** proposed by the Data Science track. Agree it with AI Engineering by Tuesday, then freeze it.
-**Files:** `outputs/input_schema.json`, `outputs/sample_request.json`, `outputs/sample_response.json`, `outputs/models/model_config.json`, `src/predict.py`
+**Files:** `requirements-inference.txt`, `outputs/input_schema.json`, `outputs/sample_request.json`, `outputs/sample_response.json`, `outputs/models/model_config.json`, `src/predict.py`
 
 ## How AI Engineering uses it
 ```python
@@ -26,7 +28,7 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
   "threshold": 0.16,
   "message": "Estimated risk is below the follow-up threshold.",
   "model_version": "readmission-ds-v1.0",
-  "disclaimer": "Learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
+  "disclaimer": "AMDOR Analytics learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
 }
 ```
 Error example: `{"ok": false, "errors": ["number_inpatient must be a number", "discharge_disposition_id is expired/hospice; out of scope for this model"]}`
