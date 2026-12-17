@@ -1,7 +1,9 @@
-# Exact versions the saved readmission model was built with.
-# The API must use these (or re-run the notebook in its own environment).
+# Exact versions the final readmission model was fitted and saved with (the set AI Engineering runs).
+# Python 3.11
 scikit-learn==1.9.1
-xgboost==3.4.1
-pandas==3.0.5
-numpy==2.5.3
+xgboost==3.2.0
+pandas==3.1.2
+numpy==2.4.6
 joblib==1.6.0
+scipy==1.17.1
+threadpoolctl==3.8.0

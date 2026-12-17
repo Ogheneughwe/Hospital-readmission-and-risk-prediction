@@ -1,5 +1,5 @@
 """Prediction helper for the readmission prototype (used by the API)."""
-import json, sys
+import json, os, sys
 from pathlib import Path
 import joblib
 import pandas as pd
@@ -9,11 +9,16 @@ sys.path.insert(0, str(HERE))
 import readmit_features as rf  # noqa: E402  (needed to unpickle the pipeline)
 
 ROOT = HERE.parent
-MODEL = joblib.load(ROOT / "outputs/models/readmission_pipeline.joblib")
-CONFIG = json.loads((ROOT / "outputs/models/model_config.json").read_text())
+# The team's final model (outputs/final/model) is used when present; READMISSION_MODEL_DIR overrides it.
+_default = ROOT / "outputs/final/model" if (ROOT / "outputs/final/model").exists() else ROOT / "outputs/models"
+MODEL_DIR = Path(os.environ.get("READMISSION_MODEL_DIR", _default))
+MODEL = joblib.load(MODEL_DIR / "readmission_pipeline.joblib")
+CONFIG = json.loads((MODEL_DIR / "model_config.json").read_text())
+INPUTS = CONFIG["inputs"]
 DEFAULTS = {m: "No" for m in rf.MED_COLS}
 DEFAULTS.update({"max_glu_serum": "None", "A1Cresult": "None", "change": "No",
                  "medical_specialty": "?", "diag_2": "?", "diag_3": "?"})
+DEFAULTS = {k: v for k, v in DEFAULTS.items() if k in INPUTS}
 DISCLAIMER = ("Learning prototype only. This estimate describes statistical associations in historical "
               "data and is not a diagnosis, treatment recommendation or clinical instruction.")
 
@@ -21,7 +26,7 @@ DISCLAIMER = ("Learning prototype only. This estimate describes statistical asso
 def validate(record):
     errors = []
     rec = {**DEFAULTS, **record}
-    for f in rf.MODEL_INPUTS:
+    for f in INPUTS:
         if f not in rec:
             errors.append(f"missing field: {f}")
     for f in rf.RAW_NUMERIC:
@@ -45,7 +50,7 @@ def predict(record):
     rec, errors = validate(record)
     if errors:
         return {"ok": False, "errors": errors}
-    p = float(MODEL.predict_proba(pd.DataFrame([rec])[rf.MODEL_INPUTS])[:, 1][0])
+    p = float(MODEL.predict_proba(pd.DataFrame([rec])[INPUTS])[:, 1][0])
     th = CONFIG["threshold"]
     flag = int(p >= th)
     msg = ("Estimated risk is at or above the follow-up threshold." if flag

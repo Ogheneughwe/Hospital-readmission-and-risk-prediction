@@ -6,12 +6,32 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-455F51)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-pipeline-63A537)
 ![XGBoost](https://img.shields.io/badge/XGBoost-chosen%20model-D9730F)
-![Version](https://img.shields.io/badge/version-1.1%20(team%20setup)-63A537)
+![Version](https://img.shields.io/badge/version-1.2%20final-63A537)
 ![Status](https://img.shields.io/badge/status-learning%20prototype-A6A6A6)
 
 > **Prototype disclaimer.** This is a learning and research prototype. Its outputs describe statistical associations in historical data. It is **not** a clinical decision-making tool and must not be used for diagnosis, treatment or clinical instruction.
 
 This repo holds my Data Science pipeline for estimating, at discharge, whether a diabetes inpatient encounter is associated with a readmission **within 30 days**. It uses `diabetic_data.csv` (101,766 encounters, 49 columns, 71,518 patients) and plugs into the Data Engineering curated dataset and the AI Engineering API.
+
+## Final model (Data Science track decision, 17 December 2026)
+The track chose my XGBoost model under a rule fixed in advance: it led Koffi's v1.1 on all 5 shared training folds, by more than the fold-to-fold spread. It was fitted once, the threshold was set once on validation, and the test was scored once, in the Python 3.11 library set that AI Engineering runs (`scripts/final_fit.py`).
+
+| Test set (14,906 encounters, scored once) | Final model | 95% CI | Koffi v1.0.0, same patients |
+|---|---|---|---|
+| ROC-AUC | **0.669** | 0.654 to 0.684 | 0.660 |
+| PR-AUC (base rate 0.114) | **0.227** | 0.204 to 0.254 | 0.211 |
+| Recall | 33.1% at 0.16 | 30.2% to 35.9% | 36.5% at 0.155 |
+| Precision | 22.1% at 0.16 | 20.2% to 23.9% | 20.5% at 0.155 |
+| Share flagged | 17.1% (about 1 in 6) | 16.2% to 18.0% | 20.3% |
+
+* **Inputs:** 38 raw fields (the v1.1 inputs minus `max_glu_serum`, `diabetesMed`, `change` and the medication-change count). No race or gender.
+* **Threshold:** 0.16, the minimum cost at 5 : 1 on validation. It was saved before any test patient was loaded.
+* **Test outcomes:** 562 of 1,699 readmissions caught, 1,137 missed, 1,985 extra follow-up calls. The cost is 7,670 units, against 8,495 for flagging nobody.
+* **Calibration:** mean predicted 11.2% against observed 11.4%.
+* **Watch points:** ROC-AUC falls from 0.682 for the earliest patients to 0.653 for the latest. Recall is 36.2% for women against 29.1% for men. 66% of missed cases had no prior inpatient stay.
+* **Files:** `outputs/final/` (model, config, metrics, CIs, fairness, time thirds, threshold record, schema, sample request and response) and figure `09_final_test_evaluation.png`.
+
+![](outputs/figures/09_final_test_evaluation.png)
 
 ## Version 1.1: the team setup
 Agreed with the Data Science track in the peer review of 17 December 2026:
@@ -21,7 +41,7 @@ Agreed with the Data Science track in the peer review of 17 December 2026:
 * the team operating threshold of **0.155**
 * models compared on **validation**. The **test set stays locked** until the team's joint decision on the final model, then it is scored once.
 
-## Comparison table (shared validation patients, 14,899 encounters)
+## v1.1 comparison table (shared validation patients, 14,899 encounters)
 
 | Model | Owner | CV PR-AUC (train) | Validation ROC-AUC | Validation PR-AUC | Recall at 0.155 | Precision at 0.155 | Flagged |
 |---|---|---|---|---|---|---|---|
@@ -48,7 +68,7 @@ Under the team's version 1.1 rules, the choice between models is made by cross-v
 * **Caution:** both models' settings were tuned on these same folds, so both CV scores carry a little optimism. On validation the gap was smaller (+0.002).
 * **Reproduce:** `python scripts/compare_on_shared_folds.py` (writes `outputs/cv_shared_folds.csv` and `outputs/model_decision_shared_folds.json`).
 
-## Key results for my chosen model (validation)
+## v1.1 key results (validation)
 
 | Metric | Value | 95% CI (patient bootstrap) |
 |---|---|---|
@@ -93,7 +113,7 @@ flowchart LR
 
 ```
 data/            diabetic_data.csv (raw); split_assignment.csv, training_folds.csv and koffi_cv_reference_scores.csv (team files, by Koffi)
-scripts/         compare_on_shared_folds.py (fold-by-fold model comparison)
+scripts/         compare_on_shared_folds.py (fold-by-fold model comparison), final_fit.py (final fit, threshold, single test score)
 notebooks/       Hospital_Readmission_DS_Pipeline.ipynb  (executed, Run all ready)
 src/             readmit_features.py (feature builder inside the saved model), predict.py (API helper)
 outputs/         figures/, models/, metrics.json, comparison_table.csv, confidence_intervals.csv,
@@ -118,7 +138,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/Hospital_Readmissi
 python src/predict.py outputs/sample_request.json     # score one encounter with the saved model
 ```
 
-**Final test:** after the team's joint decision, set `RUN_FINAL_TEST = True` in section 13.2 and run it once.
+**Final model:** `python scripts/final_fit.py` in the Python 3.11 set (`pip install -r requirements-inference.txt`). The test is already scored once and locked. `--reproduce` re-runs it and checks for identical numbers.
 
 ## Decisions and traps
 
@@ -146,6 +166,7 @@ python src/predict.py outputs/sample_request.json     # score one encounter with
 * The data come from historical US hospitals (Strack et al., 2014), so results may not transfer.
 
 ## Version history
+* **v1.2-final (17 Dec 2026):** chosen on the shared folds, 38 inputs, fitted in Python 3.11, threshold 0.16 on validation, test scored once (ROC-AUC 0.669, PR-AUC 0.227).
 * **v1.1 (17 Dec 2026):** team shared split, gender removed, threshold 0.155, validation comparison table, test locked.
 * **v1.0 (17 Dec 2026):** my own 80/20 patient split, 42 inputs including gender, threshold 0.16. On that private test set: ROC-AUC 0.671, PR-AUC 0.235. Superseded, because other DS interns were tested on different patients.
 

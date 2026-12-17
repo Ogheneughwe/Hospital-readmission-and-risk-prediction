@@ -5,15 +5,15 @@ Hospital Readmission Risk Prediction · Ogheneughwe Godwin AKISE, Data Science t
 
 This is the single place to track every hand-off the brief asks of the Data Science track. Update the **Status** column as each one is sent or received, and record it in `WORK_LOG.md` too.
 
-> **Team position (17 Dec 2026).** After the DS peer review, the track agreed one shared setup: Koffi's `split_assignment.csv`, 99,343 encounters, no gender or race inputs, threshold 0.155, test locked until the joint decision. **Koffi's v1.0.0 is the team reference model** that AI Engineering has already checked. My v1.1 model is in the comparison table. Only the model chosen at the joint decision goes to AI Engineering as final.
+> **Team position (17 Dec 2026, evening).** By the rule fixed in advance, the DS track chose my XGBoost model (37-input version, 38 raw fields) over Koffi's v1.1. I did the final fit in AI Engineering's Python 3.11 set, set the threshold once on validation (0.16) and scored the test once (ROC-AUC 0.669, PR-AUC 0.227). Koffi builds the package, confirms the numbers and runs T1 to T7 with AI Engineering.
 
 ## 1. Hand-offs I send
 
 | # | Hand-off | To | Due (brief) | Files | Status | How the receiver checks it |
 |---|---|---|---|---|---|---|
-| S1 | Input/output contract (DS side) | AI Engineering | Mon to Tue | `docs/API_CONTRACT.md`, `outputs/input_schema.json`, `outputs/sample_request.json`, `outputs/sample_response.json` | **Ready (v1.1)**. Align with the contract AI Engineering already uses for Koffi's v1.0.0 | Sample request returns probability 0.1046, class 0, threshold 0.155 |
+| S1 | Input/output contract (DS side) | AI Engineering, Koffi | Mon to Tue | `docs/API_CONTRACT.md`, `outputs/final/input_schema.json`, `outputs/final/sample_request.json`, `outputs/final/sample_response.json` | **Ready (final)**: 13 required and 25 optional fields | Sample request returns probability 0.1044, class 0, threshold 0.16 |
 | S2 | Baseline model | AI Engineering | Tue | `outputs/models/baseline_logreg_pipeline.joblib`, `src/readmit_features.py` | **Ready (v1.1)**, for mock wiring only | Loads with the pinned versions and scores the sample request |
-| S3 | Final model, preprocessing and threshold | AI Engineering | Thu midday | `outputs/models/readmission_pipeline.joblib`, `model_config.json`, `src/`, `requirements-inference.txt` | **On hold** for the joint decision. On the shared folds my model leads by 0.010 to 0.011 PR-AUC (5 of 5 folds). If chosen: drop the 4 inputs, set the threshold on validation, then test once | `python src/predict.py outputs/sample_request.json` gives the sample response. Tests T1 to T7 pass |
+| S3 | Final model, preprocessing and threshold | Koffi (packages it), then AI Engineering | Thu midday | `outputs/final/model/readmission_pipeline.joblib`, `outputs/final/model/model_config.json`, `src/`, `requirements-inference.txt` | **Ready (final, 17 Dec)**. Fitted in Python 3.11; threshold 0.16; test scored once | Koffi confirms the numbers independently; `python src/predict.py outputs/final/sample_request.json` gives the sample response; T1 to T7 pass |
 | S4 | Shared modelling standards | DS track | Mon | Decision log (notebook section 3.2) | **Agreed 17 Dec** (peer review) | All DS interns use the same split, inputs, metrics and threshold |
 | S5 | Comparison table row | DS track | Tue to Wed | `outputs/comparison_table.csv`, `outputs/experiment_table.csv`, `outputs/cv_folds.csv` | **Ready (v1.1)**, shared split | Same patients, metrics and threshold as Koffi's reference row |
 | S6 | Count checkpoints | Data Analytics, Data Engineering | Tue to Wed | Section 3 below | **Ready** | Counts match their KPI checkpoints and the data-quality report |
@@ -22,6 +22,7 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 | S9 | Final evidence pack and work log | Track lead | Fri | `docs/EVIDENCE_PACK.md`, `docs/WORK_LOG.md` | Fill in during the week | Owned component and all five days completed |
 | S10 | Peer review of Koffi's package | Koffi (DS track) | Wed | `Reply_to_Koffi.pdf`, `Reply_to_Koffi_Inputs.pdf`, `Reply_to_Koffi_Folds.pdf` | **Sent 17 Dec** | Koffi agreed all points, redid the input choice on CV, adopted the 3 rules and sent the folds |
 | S11 | My scores on the shared folds | Koffi (DS track) | Thu | `outputs/cv_shared_folds.csv`, `outputs/model_decision_shared_folds.json` | **Ready** | Two new columns for his Table 2, same folds, paired by fold |
+| S12 | Final fit results for independent check | Koffi (DS track) | Thu | `outputs/final/` (final_metrics.json, test_confidence_intervals.csv, threshold_record.json, test_fairness.csv, test_time_thirds.csv), `scripts/final_fit.py` | **Ready** | Koffi re-runs `final_fit.py --reproduce` in the 3.11 set and gets identical numbers |
 
 ## 2. Hand-offs I receive
 
@@ -51,15 +52,15 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 | Modelling encounters after exclusions | 99,343 (69,990 patients, 11.4% positive) |
 | Team split: train / validation / test | 69,538 / 14,899 / 14,906 encounters; 0 patients in two sets |
 
-## 4. Integration tests (with AI Engineering, for whichever model is chosen)
+## 4. Integration tests (final model, with AI Engineering)
 
-| Test | Input | Expected result (my v1.1 model) |
+| Test | Input | Expected result (final model) |
 |---|---|---|
-| T1 Happy path | `sample_request.json` | `ok: true`, probability 0.1046, class 0, threshold 0.155, version `readmission-ds-v1.1` |
+| T1 Happy path | `outputs/final/sample_request.json` | `ok: true`, probability 0.1044, class 0, threshold 0.16, version `readmission-ds-v1.2-final` |
 | T2 Missing required field | Remove `diag_1` | `ok: false`, "missing field: diag_1" |
 | T3 Out of scope | `discharge_disposition_id = 11` | `ok: false`, expired or hospice message |
 | T4 Wrong type | `number_inpatient = "abc"` | `ok: false`, "must be a number" |
-| T5 Optional fields | Required fields only (14) | `ok: true` (defaults applied) |
+| T5 Optional fields | Required fields only (13) | `ok: true` (defaults applied) |
 | T6 Threshold read from config | Change `threshold` in `model_config.json` | The app shows the new threshold without a code change |
 | T7 Disclaimer shown | Any result | The disclaimer is visible next to the estimate |
 
@@ -68,11 +69,11 @@ Record any defect and its fix in `WORK_LOG.md`.
 ## 5. Ready-to-send messages
 Replace the names in square brackets before sending.
 
-### 5.1 To AI Engineering: contract alignment
+### 5.1 To AI Engineering: contract alignment (v1.1, superseded by 5.2)
 > Hi [name], I understand you have already checked Koffi's v1.0.0, which stays the AMDOR Data Science reference. For the joint decision I have a comparison model (v1.1) on the same shared split. Its contract has 14 required fields and 27 optional ones with defaults, and no gender or race. The response returns probability, predicted class, threshold (0.155), a message, the model version and a disclaimer. Details are in `docs/API_CONTRACT.md`. Which library versions will the service use? We will refit and re-verify under them.
 
-### 5.2 To AI Engineering: final model (after the joint decision)
-> Hi [name], the Data Science track has chosen [model and version] as the final AMDOR readmission model. It runs inside one pipeline with the same preprocessing as training, and threshold 0.155 is stored in `model_config.json`. Please read the threshold from the config and never hard-code it. Test calls T1 to T7 are in `docs/HANDOFFS.md`. Shall we run them together at [time]?
+### 5.2 To Koffi and AI Engineering: final model
+> Hi [name], the Data Science track's final readmission model is `readmission-ds-v1.2-final`: XGBoost with 38 raw inputs inside one pipeline, fitted once in the Python 3.11 set you run (scikit-learn 1.9.1, XGBoost 3.2.0). The threshold, 0.16, was set once on validation and is stored in `model_config.json`, so please read it from there and never hard-code it. The test set was scored once: ROC-AUC 0.669 (95% CI 0.654 to 0.684) and PR-AUC 0.227 (0.204 to 0.254). The sample request should return probability 0.1044. Test calls T1 to T7 are in `docs/HANDOFFS.md`.
 
 ### 5.3 To Data Engineering
 > Hi [name], for the AMDOR curated dataset, could v0.1 and v1.0 please: (1) keep `patient_nbr` as a grouping key, (2) keep `"None"` in `A1Cresult` and `max_glu_serum` as a value meaning "not tested" rather than converting it to missing, and (3) flag expired or hospice discharges (IDs 11, 13, 14, 19, 20, 21, 2,423 rows), which the DS track has agreed to exclude? Our counts for reconciliation are in `docs/HANDOFFS.md` section 3 (99,343 modelling encounters).
@@ -80,7 +81,7 @@ Replace the names in square brackets before sending.
 ### 5.4 To Data Analytics
 > Hi [name], the Data Science track tested two diagnosis groupings (ICD-9 chapters and the Strack et al., 2014 groups). They score the same, so we would like you to choose the one that fits your dashboards. If you have no preference, we will use Strack (Circulatory, Respiratory, Digestive, Diabetes, Injury, Musculoskeletal, Genitourinary, Neoplasms, Other, Missing). Our count checkpoints are in section 3. Let me know if any of yours differ.
 
-### 5.5 To the DS track: comparison table
+### 5.5 To the DS track: comparison table (v1.1, superseded by the final result)
 > Hi team, my v1.1 row is in the AMDOR comparison table on the shared split. On the 14,899 validation encounters, XGBoost (depth 5, 41 inputs, no gender) scores ROC-AUC 0.683 and PR-AUC 0.245, against 0.681 and 0.243 for Koffi's v1.0.0. At 0.155 it flags 19.0% with recall 38.9%. Time thirds: 0.683, 0.690 and 0.676. Test is still locked. Files: `outputs/comparison_table.csv`.
 
 ### 5.6 Daily update to track lead (template)

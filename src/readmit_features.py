@@ -43,6 +43,16 @@ CAT_OUT = ["admission_type_id", "discharge_disposition_id", "admission_source_id
            "medical_specialty", "diag_1_group", "diag_2_group", "diag_3_group",
            "max_glu_serum", "A1Cresult", "change", "diabetesMed"] + MED_COLS
 
+# Final model (DS track decision, 17 Dec 2026): 4 inputs removed, chosen by grouped CV on the training folds
+FINAL_DROPPED_RAW = ["max_glu_serum", "diabetesMed", "change"]
+FINAL_DROPPED_ENGINEERED = ["n_meds_changed"]
+FINAL_INPUTS = [c for c in MODEL_INPUTS if c not in FINAL_DROPPED_RAW]
+FINAL_NUM_OUT = [c for c in NUM_OUT if c not in FINAL_DROPPED_ENGINEERED]
+FINAL_CAT_OUT = [c for c in CAT_OUT if c not in FINAL_DROPPED_RAW]
+# Neutral values used only when a field the model does not need is absent from the request
+FILL_IF_ABSENT = {**{m: "No" for m in MED_COLS}, "max_glu_serum": "None", "A1Cresult": "None",
+                  "change": "No", "diabetesMed": "No"}
+
 
 def icd9_group(code):
     """Map an ICD-9 code to a broad group (Strack et al., 2014 grouping)."""
@@ -87,6 +97,7 @@ def age_to_years(a):
 
 def build_features(df):
     """Raw encounter fields -> model-ready feature frame."""
+    df = df.assign(**{c: v for c, v in FILL_IF_ABSENT.items() if c not in df.columns})
     X = pd.DataFrame(index=df.index)
     X["age_years"] = df["age"].map(age_to_years)
     for c in RAW_NUMERIC:

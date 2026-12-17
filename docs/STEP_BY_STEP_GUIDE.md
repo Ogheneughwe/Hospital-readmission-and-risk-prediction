@@ -18,7 +18,7 @@ Hospital Readmission Risk Prediction
 | **Mon: Align** | Confirm your component. Share the decision log (section 3.2) and the API contract draft. Agree seed, split, metrics and the cost ratio | Get the data dictionary from Data Engineering | "Profiled data, found 4 traps (None = not tested, expired/hospice, sorted-by-patient time order, payer drift). Proposed shared standards. Need agreement on exclusions." |
 | **Tue: Build** | Run the baseline on v0.1. Fill `experiment_table.csv` in the shared format | Baseline model and contract to AI Engineering | "Baseline LR CV PR-AUC 0.213 against 0.114 no-skill. Contract sent to AI Eng." |
 | **Wed: Integrate** | Re-run on curated v1.0. Compare candidates. Peer-review another DS intern's notebook | Reconcile counts with Data Analytics KPI checkpoints | "Candidates compared on the same split. Reviewed X's notebook (2 comments). Counts reconcile with DE v1.0." |
-| **Thu: Test** | Joint decision on the final model, then run the locked test once. Freeze model and threshold (0.155) by midday. Test `predict.py` inside AI Engineering's API. Rehearse | Final model package by midday | "Joint decision made ([model]). Test scored once. End-to-end call works. Fixed Y." |
+| **Thu: Test** | **Done 17 Dec:** final model chosen on the shared folds; final fit in the Python 3.11 set; threshold 0.16 set once on validation; test scored once. Koffi packages it and runs T1 to T7 with AI Engineering | Final model and threshold to Koffi and AI Engineering | "Final model chosen by the agreed rule (5 of 5 folds). Test, scored once: ROC-AUC 0.669, PR-AUC 0.227. Package with Koffi for T1 to T7." |
 | **Fri: Demo** | Individual contribution round plus the DS section of the shared demo | Final evidence pack and work log | Submit the checklist below |
 
 Every hand-off, its due date and a ready-to-send message are in [HANDOFFS.md](HANDOFFS.md).
@@ -41,7 +41,7 @@ Every hand-off, its due date and a ready-to-send message are in [HANDOFFS.md](HA
 - Interpretations say "associated with", not "causes"?
 
 ## 5. Thursday integration test plan
-1. AI Engineering calls `predict()` with `sample_request.json`. For my v1.1 model, expect probability 0.1046, class 0 and threshold 0.155. For Koffi's v1.0.0, use his reference results.
+1. AI Engineering calls `predict()` with `outputs/final/sample_request.json`. Expect probability 0.1044, class 0, threshold 0.16 and version `readmission-ds-v1.2-final`.
 2. Send a request missing `diag_1`. Expect `ok: false` with a clear error.
 3. Send `discharge_disposition_id = 11`. Expect it to be rejected as out of scope.
 4. Send `number_inpatient = "abc"`. Expect a type error message.
@@ -50,27 +50,29 @@ Every hand-off, its due date and a ready-to-send message are in [HANDOFFS.md](HA
 
 ## 6. DS slides for the shared deck (outline)
 1. **TARGET AND DATA.** <30 = 1 (11.4%). 99,343 encounters after exclusions. Team split by patient (70/15/15). *Takeaway: every number is on patients the model never saw.*
-2. **MODELS AND EVALUATION.** Comparison table on shared validation (mine 0.683 / 0.245 against Koffi's 0.681 / 0.243), CIs, confusion matrix, then the test result once it is unlocked. *Takeaway: it ranks risk usefully but most flags are false alarms.*
-3. **THRESHOLD, LIMITS AND NEXT STEPS.** The 5 : 1 cost curve, the first-admission blind spot, the age recall gap, the time check. *Takeaway: the threshold is a capacity decision for the hospital.*
+2. **MODELS AND EVALUATION.** Fold-by-fold comparison on the shared training folds (mine 0.230 against Koffi's 0.220 PR-AUC, 5 of 5 folds), then the single test result: ROC-AUC 0.669 (0.654 to 0.684), PR-AUC 0.227 (0.204 to 0.254), confusion matrix. *Takeaway: chosen by a rule fixed in advance, tested once.*
+3. **THRESHOLD, LIMITS AND NEXT STEPS.** Threshold 0.16 by the 5 : 1 cost rule (about 1 in 6 flagged), the first-admission blind spot, lower performance for the latest patients, the gender recall gap on test. *Takeaway: the threshold is a capacity decision for the hospital.*
 
 ## 7. Friday individual contribution script (about 75 seconds)
 > "I'm Ogheneughwe, on the Data Science track. I owned **[component]**. My task was **[task statement]**.
 > I built **[evidence: e.g. the candidate model comparison]**, which you can see in **[file / figure]**. It passed its check: **[completion check]**.
 > One thing I'm proud of is spotting that the file is sorted by patient and that each patient's rows run in time order. If we had used features from a patient's other rows, we would have leaked the future. So we kept those out and added a time check: ROC-AUC holds at 0.683, 0.690 and 0.676 for early, middle and late patients.
-> My challenge was that the model is modest. It catches about 39% of 30-day readmissions on validation at our 0.155 threshold, and it misses mostly first-time admissions. So we present it as a prioritisation aid, not a clinical tool.
+> My challenge was that the model is modest. On the test set, scored once, it catches about a third of 30-day readmissions at the 0.16 threshold, and it misses mostly first-time admissions. So we present it as a prioritisation aid, not a clinical tool.
 > I handed **[model / contract]** to AI Engineering on **[day]**, and it's working in the app today."
 
 ## 8. Likely mentor questions
 1. **Why not accuracy?** An "always no" model scores 88.8% and catches nobody. We use recall, precision, PR-AUC and ROC-AUC.
 2. **How do you know there's no patient leakage?** Grouped split on `patient_nbr` with asserts, and the CV folds are also grouped.
 3. **Why XGBoost rather than Logistic Regression?** It was best on CV PR-AUC (0.230 against 0.213) and LR fell outside one standard error. On validation it improves recall from 33.0% to 38.9% at 0.155. It is statistically tied with Koffi's model on the same patients.
-4. **Why 0.155?** It is the team's agreed threshold and flags about 1 in 5 discharges. My cost rule at 5 : 1 gives 0.17, close to it, and 0.27 at 3 : 1 or 0.09 at 10 : 1, so the real choice depends on follow-up capacity.
+4. **Why 0.16?** It is the value that minimises cost at 5 : 1 (a missed readmission counts five times an extra call) on validation, fixed as a rule before the fit and written down before the test was loaded. It flags about 1 in 6 discharges. The real choice depends on follow-up capacity.
 5. **Why not SMOTE or class weights?** They distort probabilities. We kept probabilities honest (mean predicted 11.5% against observed 11.4%) and handled imbalance with the threshold.
 6. **Why drop race and gender?** They are sensitive attributes, and gender added less than 0.001 ROC-AUC. We still report performance by race and gender to check for gaps.
 7. **Why exclude expired or hospice patients?** Readmission is impossible or not the goal for them, so they would teach the model the wrong pattern.
 8. **Does prior inpatient use cause readmission?** No. It is associated with it, likely because it reflects illness severity and care access.
 9. **What would you do next?** Agree the threshold with users, test a first-encounter-only model, add proper dates if available, and monitor drift.
 10. **Why a shared split?** With private splits only 59% of patients fell in the same set, so our test numbers were not comparable. On the same patients the DS models are tied.
+11. **How was the final model chosen?** By a rule fixed in advance with Koffi: compare on the same five training folds, and if the gap exceeds the fold-to-fold spread (about 0.009 PR-AUC), keep the better model. Mine was ahead by 0.011 on 5 of 5 folds. Validation was used once (threshold), test once (final score).
+12. **Why is test lower than validation?** Validation was in view when choosing the threshold, and the test patients are new. Test ROC-AUC 0.669 sits inside the range seen in cross-validation (0.670), so there is no sign of overfitting.
 
 ## 9. Submission checklist
 - [ ] Owned component filled in `EVIDENCE_PACK.md`

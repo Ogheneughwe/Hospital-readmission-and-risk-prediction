@@ -16,7 +16,7 @@ Hospital Readmission Risk Prediction
 | Target and feature specification | 2, 3, 4 | `src/readmit_features.py`, `missingness.csv`, decision log | Leakage assert passes. Target mapping matches the brief |
 | Baseline model | 6, 7 | `cv_folds.csv`, `baseline_logreg_pipeline.joblib` | LR CV PR-AUC 0.213, ROC-AUC 0.659; validation 0.226 / 0.672 (team split) |
 | Candidate models | 7 | `experiment_table.csv`, `comparison_table.csv`, figure 04 | Same team split, metrics and threshold for DT, RF, XGBoost and Koffi's reference |
-| Evaluation and threshold | 8, 9, 10, 11 | `threshold_table.csv`, `confidence_intervals.csv`, `time_order_check.csv`, `fairness.csv`, figures 05 to 07 | Validation CIs reported. Team threshold 0.155 checked against the cost rule. Test locked until the joint decision |
+| Evaluation and threshold | 8 to 11, `scripts/final_fit.py` | `outputs/final/` (threshold_record.json, test_confidence_intervals.csv, test_fairness.csv, test_time_thirds.csv), figure 09 | Threshold 0.16 set once on validation and recorded before the test; test scored once (ROC-AUC 0.669, PR-AUC 0.227) |
 | Interpretation and packaging | 12, 13 | `permutation_importance.csv`, `readmission_pipeline.joblib`, `predict.py`, `input_schema.json`, `MODEL_CARD.md` | Fresh-process reload gives the same prediction |
 
 ## Acceptance checks (brief 9.2), all asserted in the notebook
@@ -30,6 +30,7 @@ Hospital Readmission Risk Prediction
 |---|---|---|
 | Shared split (`split_assignment.csv`) | Reproduced and adopted it; compared both models on it | Koffi (author) |
 | Peer review | Reviewed Koffi's package: reproduced all checks, like-for-like comparison, 3 suggestions for v1.1 | Koffi agreed all points |
+| Model choice on shared folds | Scored my model on Koffi's folds; fold-by-fold comparison; final fit and single test score | Koffi reproduced my scores independently and packages the final model |
 | Diagnosis grouping | Implemented the ICD-9 mapping | Data Analytics to confirm it matches A7 |
 | Curated data | Consumer | Data Engineering (owner) |
 | API contract | Drafted the DS side | AI Engineering (owner of routes and UI) |
