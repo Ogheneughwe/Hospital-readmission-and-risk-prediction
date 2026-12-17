@@ -33,6 +33,21 @@ Agreed with the Data Science track in the peer review of 17 December 2026:
 | Decision Tree depth 8 | Ogheneughwe | 0.202 | 0.652 | 0.214 | 36.0% | 21.8% | 18.8% |
 | No-skill (base rate) | | 0.114 | 0.500 | 0.114 | | | |
 
+## Model choice on the shared training folds (team rule)
+Under the team's version 1.1 rules, the choice between models is made by cross-validation on the training patients, and validation is kept for the threshold. Koffi shared the five training folds (`data/training_folds.csv`, 48,988 patients). They are identical to the folds in my notebook. His v1.0 scores reproduce exactly when his saved pipeline is refitted on them.
+
+| Model (same 5 folds) | Mean ROC-AUC | Mean PR-AUC | Folds won vs Koffi v1.1 | Paired difference in PR-AUC |
+|---|---|---|---|---|
+| **Mine, minus Koffi's 4 inputs (37 inputs)** | 0.670 | **0.231** | 5 of 5 | +0.011 (paired p = 0.003) |
+| Mine v1.1 (41 inputs) | 0.670 | 0.230 | 5 of 5 | +0.010 (paired p = 0.019) |
+| Koffi v1.0 (24 inputs) | 0.668 | 0.220 | | |
+| Koffi v1.1 (20 inputs) | 0.668 | 0.220 | | reference |
+| My logistic baseline (41 inputs) | 0.659 | 0.213 | | |
+
+* **Under the agreed rule** (a difference larger than the 0.009 fold-to-fold spread is "clearly better"), my XGBoost is ahead by about 0.01 PR-AUC, roughly 5% in relative terms. The margin is small and only just above the line, so the **joint decision rests with the DS track**.
+* **Caution:** both models' settings were tuned on these same folds, so both CV scores carry a little optimism. On validation the gap was smaller (+0.002).
+* **Reproduce:** `python scripts/compare_on_shared_folds.py` (writes `outputs/cv_shared_folds.csv` and `outputs/model_decision_shared_folds.json`).
+
 ## Key results for my chosen model (validation)
 
 | Metric | Value | 95% CI (patient bootstrap) |
@@ -77,7 +92,8 @@ flowchart LR
 ## Repo structure
 
 ```
-data/            diabetic_data.csv (raw), split_assignment.csv (team shared split, by Koffi)
+data/            diabetic_data.csv (raw); split_assignment.csv, training_folds.csv and koffi_cv_reference_scores.csv (team files, by Koffi)
+scripts/         compare_on_shared_folds.py (fold-by-fold model comparison)
 notebooks/       Hospital_Readmission_DS_Pipeline.ipynb  (executed, Run all ready)
 src/             readmit_features.py (feature builder inside the saved model), predict.py (API helper)
 outputs/         figures/, models/, metrics.json, comparison_table.csv, confidence_intervals.csv,

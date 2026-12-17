@@ -13,14 +13,15 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 |---|---|---|---|---|---|---|
 | S1 | Input/output contract (DS side) | AI Engineering | Mon to Tue | `docs/API_CONTRACT.md`, `outputs/input_schema.json`, `outputs/sample_request.json`, `outputs/sample_response.json` | **Ready (v1.1)**. Align with the contract AI Engineering already uses for Koffi's v1.0.0 | Sample request returns probability 0.1046, class 0, threshold 0.155 |
 | S2 | Baseline model | AI Engineering | Tue | `outputs/models/baseline_logreg_pipeline.joblib`, `src/readmit_features.py` | **Ready (v1.1)**, for mock wiring only | Loads with the pinned versions and scores the sample request |
-| S3 | Final model, preprocessing and threshold | AI Engineering | Thu midday | `outputs/models/readmission_pipeline.joblib`, `model_config.json`, `src/`, `requirements-inference.txt` | **On hold.** Send only if the joint decision picks my model. Until then Koffi's v1.0.0 is the reference | `python src/predict.py outputs/sample_request.json` gives the sample response. Tests T1 to T7 pass |
+| S3 | Final model, preprocessing and threshold | AI Engineering | Thu midday | `outputs/models/readmission_pipeline.joblib`, `model_config.json`, `src/`, `requirements-inference.txt` | **On hold** for the joint decision. On the shared folds my model leads by 0.010 to 0.011 PR-AUC (5 of 5 folds). If chosen: drop the 4 inputs, set the threshold on validation, then test once | `python src/predict.py outputs/sample_request.json` gives the sample response. Tests T1 to T7 pass |
 | S4 | Shared modelling standards | DS track | Mon | Decision log (notebook section 3.2) | **Agreed 17 Dec** (peer review) | All DS interns use the same split, inputs, metrics and threshold |
 | S5 | Comparison table row | DS track | Tue to Wed | `outputs/comparison_table.csv`, `outputs/experiment_table.csv`, `outputs/cv_folds.csv` | **Ready (v1.1)**, shared split | Same patients, metrics and threshold as Koffi's reference row |
 | S6 | Count checkpoints | Data Analytics, Data Engineering | Tue to Wed | Section 3 below | **Ready** | Counts match their KPI checkpoints and the data-quality report |
 | S7 | Daily task update | Track lead | Daily | Template in section 5.6 | Send each day | Posted by end of day |
 | S8 | DS section of the shared report and deck | Coordinator | Thu to Fri | `report/`, `presentation/` | **Not started** | Target, features, model approach, evaluation and limitations covered |
 | S9 | Final evidence pack and work log | Track lead | Fri | `docs/EVIDENCE_PACK.md`, `docs/WORK_LOG.md` | Fill in during the week | Owned component and all five days completed |
-| S10 | Peer review of Koffi's package | Koffi (DS track) | Wed | `Reply_to_Koffi.pdf`, `Reply_to_Koffi_Inputs.pdf` | **Sent 17 Dec** | Koffi agreed all 8 points and 3 suggestions; question on the 4 inputs is open |
+| S10 | Peer review of Koffi's package | Koffi (DS track) | Wed | `Reply_to_Koffi.pdf`, `Reply_to_Koffi_Inputs.pdf`, `Reply_to_Koffi_Folds.pdf` | **Sent 17 Dec** | Koffi agreed all points, redid the input choice on CV, adopted the 3 rules and sent the folds |
+| S11 | My scores on the shared folds | Koffi (DS track) | Thu | `outputs/cv_shared_folds.csv`, `outputs/model_decision_shared_folds.json` | **Ready** | Two new columns for his Table 2, same folds, paired by fold |
 
 ## 2. Hand-offs I receive
 
@@ -33,7 +34,8 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 | R5 | Diagnosis and length-of-stay mappings, KPI checkpoints | Data Analytics | Mon to Wed | Their diagnosis grouping and count checkpoints | Use their grouping (Strack if no preference). Reconcile counts | Waiting |
 | R6 | API contract response, integration template, chosen library versions | AI Engineering | Tue to Thu | Field names, route and the library set for the service | Refit and re-verify under their versions | Waiting |
 | R7 | Shared split and reference results | Koffi (DS track) | Wed | `split_assignment.csv`, reference results, verification script | Adopted in v1.1 | **Received 17 Dec** |
-| R8 | Koffi's notebook (`01_Data_Science_team.zip`) and the 4 inputs to drop | Koffi (DS track) | Thu | Names of the 4 inputs and how they were chosen | Check the choice used CV on train, not validation | **Waiting** |
+| R8 | The 4 inputs to drop and how they were chosen | Koffi (DS track) | Thu | Names and method | Checked: chosen by grouped CV on train (`max_glu_serum`, `n_drugs_changed`, `diabetesMed`, `change`; −0.0008 PR-AUC together) | **Received 17 Dec** |
+| R9 | Shared training folds and reference CV scores | Koffi (DS track) | Thu | `training_folds.csv`, `cv_reference_scores.csv`, check script | Verified (all checks pass, identical to my folds, his v1.0 reproduces). My model scored on them: `outputs/cv_shared_folds.csv` | **Received 17 Dec** |
 
 ## 3. Count checkpoints for reconciliation (raw `diabetic_data.csv`)
 

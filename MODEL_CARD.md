@@ -38,6 +38,7 @@
 | F1 @0.155 | 0.292 | 0.267 to 0.317 |
 | Share flagged | 19.0% | 17.9% to 20.1% |
 
+* **Shared training folds (team rule for model choice):** mean PR-AUC 0.230 (0.231 with Koffi's 4 inputs removed), against 0.220 for Koffi v1.1, ahead on 5 of 5 folds (paired p = 0.019; 0.003 for 37 inputs).
 * **Same patients, other models:** Koffi v1.0.0 has ROC-AUC 0.681 and PR-AUC 0.243. The Logistic Regression baseline has 0.672 and 0.226.
 * **Time check** (validation thirds by patient number): ROC-AUC 0.683, 0.690 and 0.676 for early, middle and late patients.
 * **Calibration:** mean predicted 11.5% against observed 11.4%. The largest gap across 10 deciles is 1.2 points.

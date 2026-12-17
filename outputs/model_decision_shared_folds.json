@@ -1,0 +1,69 @@
+{
+  "rule_threshold": 0.009,
+  "fold_sd_pr_auc_koffi_v10": 0.0086,
+  "fold_sd_pr_auc_koffi_v11": 0.0111,
+  "comparisons_vs_koffi_v11": {
+    "Ogheneughwe v1.1 (XGBoost, 41 inputs)": {
+      "mean_diff_pr_auc": 0.0101,
+      "sd_of_paired_diffs": 0.0059,
+      "folds_won": 5,
+      "per_fold_diff": [
+        0.0091,
+        0.0152,
+        0.0119,
+        0.0004,
+        0.0138
+      ],
+      "paired_t": 3.84,
+      "paired_p": 0.0185,
+      "verdict_under_rule": "better than Koffi v1.1"
+    },
+    "Ogheneughwe v1.1 minus 4 inputs (37 inputs)": {
+      "mean_diff_pr_auc": 0.0113,
+      "sd_of_paired_diffs": 0.0041,
+      "folds_won": 5,
+      "per_fold_diff": [
+        0.0105,
+        0.0148,
+        0.0126,
+        0.0046,
+        0.0139
+      ],
+      "paired_t": 6.21,
+      "paired_p": 0.0034,
+      "verdict_under_rule": "better than Koffi v1.1"
+    }
+  },
+  "summary": [
+    {
+      "model": "Ogheneughwe v1.1 minus 4 inputs (37 inputs)",
+      "roc_auc": 0.6702,
+      "pr_auc": 0.231,
+      "pr_auc_sd": 0.0094
+    },
+    {
+      "model": "Ogheneughwe v1.1 (XGBoost, 41 inputs)",
+      "roc_auc": 0.6704,
+      "pr_auc": 0.2298,
+      "pr_auc_sd": 0.0093
+    },
+    {
+      "model": "Koffi v1.0 (XGBoost, 24 inputs)",
+      "roc_auc": 0.6683,
+      "pr_auc": 0.2199,
+      "pr_auc_sd": 0.0086
+    },
+    {
+      "model": "Koffi v1.1 (XGBoost, 20 inputs)",
+      "roc_auc": 0.6682,
+      "pr_auc": 0.2197,
+      "pr_auc_sd": 0.0111
+    },
+    {
+      "model": "Ogheneughwe Logistic baseline (41 inputs)",
+      "roc_auc": 0.6592,
+      "pr_auc": 0.2133,
+      "pr_auc_sd": 0.0114
+    }
+  ]
+}
