@@ -1,7 +1,7 @@
-<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+<p align="center"><img src="../assets/header.png" width="100%" alt="AMDOR Analytics, Intermediate Data Science Internship"></p>
 
-# AMDOR Analytics: Data Science hand-offs
-**AMDOR Analytics** · Hospital Readmission Risk Prediction · Ogheneughwe Godwin AKISE, Data Science track
+# Data Science hand-offs
+Hospital Readmission Risk Prediction · Ogheneughwe Godwin AKISE, Data Science track
 
 This is the single place to track every hand-off the brief asks of the Data Science track. Update the **Status** column as each one is sent or received, and record it in `WORK_LOG.md` too.
 

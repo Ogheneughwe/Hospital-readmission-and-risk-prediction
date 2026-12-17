@@ -1,4 +1,4 @@
-"""Prediction helper for the AMDOR Analytics readmission prototype (used by the API)."""
+"""Prediction helper for the readmission prototype (used by the API)."""
 import json, sys
 from pathlib import Path
 import joblib
@@ -14,7 +14,7 @@ CONFIG = json.loads((ROOT / "outputs/models/model_config.json").read_text())
 DEFAULTS = {m: "No" for m in rf.MED_COLS}
 DEFAULTS.update({"max_glu_serum": "None", "A1Cresult": "None", "change": "No",
                  "medical_specialty": "?", "diag_2": "?", "diag_3": "?"})
-DISCLAIMER = ("AMDOR Analytics learning prototype only. This estimate describes statistical associations in historical "
+DISCLAIMER = ("Learning prototype only. This estimate describes statistical associations in historical "
               "data and is not a diagnosis, treatment recommendation or clinical instruction.")
 
 

@@ -1,8 +1,8 @@
-<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+<p align="center"><img src="../assets/header.png" width="100%" alt="AMDOR Analytics, Intermediate Data Science Internship"></p>
 
 # Work log: Ogheneughwe Godwin AKISE, Data Science track
 
-**AMDOR Analytics** · Hospital Readmission Risk Prediction
+Hospital Readmission Risk Prediction
 
 Rows marked **Planned** are drafted from the brief's day plan. At the end of each day, change the status to **Done**, edit anything that went differently, and add names to the hand-offs.
 

@@ -1,4 +1,4 @@
-# Exact versions the saved AMDOR Analytics readmission model was built with.
+# Exact versions the saved readmission model was built with.
 # The API must use these (or re-run the notebook in its own environment).
 scikit-learn==1.9.1
 xgboost==3.4.1

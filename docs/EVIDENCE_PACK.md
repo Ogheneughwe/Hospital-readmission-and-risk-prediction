@@ -1,8 +1,8 @@
-<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+<p align="center"><img src="../assets/header.png" width="100%" alt="AMDOR Analytics, Intermediate Data Science Internship"></p>
 
 # Individual evidence pack: Ogheneughwe Godwin AKISE (Data Science track)
 
-**AMDOR Analytics** · Hospital Readmission Risk Prediction
+Hospital Readmission Risk Prediction
 
 > Fill in the **Owned component** once the track lead assigns it on Monday. This repo contains the full DS pipeline. Mark below which section is mine and which parts I reviewed or integrated from teammates.
 

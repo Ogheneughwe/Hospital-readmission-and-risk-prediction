@@ -1,6 +1,6 @@
-<img src="assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+<p align="center"><img src="assets/header.png" width="100%" alt="AMDOR Analytics, Intermediate Data Science Internship"></p>
 
-# Model card: AMDOR Analytics hospital readmission risk (readmission-ds-v1.1)
+# Model card: hospital readmission risk (readmission-ds-v1.1)
 
 ## Overview
 | Item | Detail |
@@ -12,10 +12,10 @@
 | Artefact | `outputs/models/readmission_pipeline.joblib` and `model_config.json` (threshold, allowed values, ranges) |
 | Threshold | **0.155**, the team operating threshold agreed on 17 Dec 2026. My 5 : 1 cost rule gives 0.17, close to it |
 | Status | Comparison model in the team table. **Koffi's v1.0.0 stays the team reference** until v1.1 is checked and the joint decision is made |
-| Owner | Ogheneughwe Godwin AKISE, Data Science track, AMDOR Analytics |
+| Owner | Ogheneughwe Godwin AKISE, Data Science track |
 
 ## Intended use
-* **For:** an AMDOR Analytics learning prototype showing how a readmission-risk estimate could help prioritise post-discharge follow-up, served through the AI Engineering API.
+* **For:** a learning prototype showing how a readmission-risk estimate could help prioritise post-discharge follow-up, served through the AI Engineering API.
 * **Not for:** diagnosis, treatment or any clinical decision about a real patient. Not for patients discharged to hospice or who died (excluded from scope; the API rejects them).
 
 ## Data

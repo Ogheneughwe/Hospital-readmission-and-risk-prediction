@@ -1,8 +1,8 @@
-<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+<p align="center"><img src="../assets/header.png" width="100%" alt="AMDOR Analytics, Intermediate Data Science Internship"></p>
 
-# AMDOR Analytics step-by-step guide (Data Science track)
+# Step-by-step guide (Data Science track)
 
-**AMDOR Analytics** · Hospital Readmission Risk Prediction
+Hospital Readmission Risk Prediction
 
 ## 1. Colab setup (10 minutes)
 1. Upload `notebooks/Hospital_Readmission_DS_Pipeline.ipynb` to Colab (File, then Upload notebook).

@@ -1,7 +1,7 @@
-<p align="center"><img src="assets/amdor_logo.png" width="200" alt="AMDOR Analytics"></p>
+<p align="center"><img src="assets/header.png" width="100%" alt="AMDOR Analytics, Intermediate Data Science Internship"></p>
 
 # Hospital Readmission Risk Prediction
-### AMDOR Analytics · Data Science track
+### Data Science track
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-455F51)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-pipeline-63A537)
@@ -9,7 +9,7 @@
 ![Version](https://img.shields.io/badge/version-1.1%20(team%20setup)-63A537)
 ![Status](https://img.shields.io/badge/status-learning%20prototype-A6A6A6)
 
-> **Prototype disclaimer.** This is an AMDOR Analytics learning and research prototype. Its outputs describe statistical associations in historical data. It is **not** a clinical decision-making tool and must not be used for diagnosis, treatment or clinical instruction.
+> **Prototype disclaimer.** This is a learning and research prototype. Its outputs describe statistical associations in historical data. It is **not** a clinical decision-making tool and must not be used for diagnosis, treatment or clinical instruction.
 
 This repo holds my Data Science pipeline for estimating, at discharge, whether a diabetes inpatient encounter is associated with a readmission **within 30 days**. It uses `diabetic_data.csv` (101,766 encounters, 49 columns, 71,518 patients) and plugs into the Data Engineering curated dataset and the AI Engineering API.
 
@@ -87,7 +87,7 @@ outputs/         figures/, models/, metrics.json, comparison_table.csv, confiden
 docs/            HANDOFFS.md, API_CONTRACT.md, WORK_LOG.md, EVIDENCE_PACK.md, STEP_BY_STEP_GUIDE.md
 report/          shared technical report section (to come)
 presentation/    DS slides for the shared deck (to come)
-assets/          AMDOR logo and social preview
+assets/          header banner, logos and social preview
 MODEL_CARD.md    requirements.txt    requirements-inference.txt (exact versions for the API)
 ```
 
@@ -137,7 +137,7 @@ python src/predict.py outputs/sample_request.json     # score one encounter with
 Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records. *BioMed Research International, 2014*, Article 781670. https://doi.org/10.1155/2014/781670
 
 ## Author
-**Ogheneughwe Godwin AKISE**, Data Science intern, AMDOR Analytics
+**Ogheneughwe Godwin AKISE**, Data Science intern
 [GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe)
 
 *My contribution:* see [docs/EVIDENCE_PACK.md](docs/EVIDENCE_PACK.md). *Hand-offs to other tracks:* see [docs/HANDOFFS.md](docs/HANDOFFS.md). The shared split file is by Koffi (Data Science track).
