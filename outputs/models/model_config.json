@@ -1,5 +1,5 @@
 {
-  "model_version": "p03-ds-v1.0",
+  "model_version": "readmission-ds-v1.0",
   "model": "XGBoost (depth 5)",
   "threshold": 0.16,
   "cost_ratio_fn_fp": [

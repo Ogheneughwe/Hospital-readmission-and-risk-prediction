@@ -1,4 +1,4 @@
-# Model card: AMDOR Analytics hospital readmission risk (p03-ds-v1.0)
+# Model card: AMDOR Analytics hospital readmission risk (readmission-ds-v1.0)
 
 ## Overview
 | Item | Detail |

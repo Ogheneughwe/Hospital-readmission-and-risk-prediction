@@ -4,7 +4,7 @@
 1. Upload `notebooks/Hospital_Readmission_DS_Pipeline.ipynb` to Colab (File, then Upload notebook).
 2. Choose Runtime, then Run all. When asked, upload `diabetic_data.csv`. The notebook creates `data/`, `src/` and `outputs/` itself.
 3. The run takes about 3 minutes on the free CPU runtime. Check that you see "Leakage assert passed", "Fresh-process reload: same prediction" and "Reproducible with seed 42".
-4. The last cell downloads `p03_ds_outputs.zip`. Save it to Drive under AMDOR ANALYTICS > Amdor Internship > Hospital Readmission.
+4. The last cell downloads `readmission_ds_outputs.zip`. Save it to Drive under AMDOR ANALYTICS > Amdor Internship > Hospital Readmission.
 5. The model must be loaded with the same scikit-learn and XGBoost versions it was saved with. If AI Engineering runs a different version, re-run the notebook in their environment rather than copying the `.joblib`.
 6. When Data Engineering publishes curated v1.0, replace `data/diabetic_data.csv`, re-run, and compare the row counts in section 3 with their data-quality report.
 
@@ -14,7 +14,7 @@
 | **Mon: Align** | Confirm your component. Share the decision log (section 3.2) and the API contract draft. Agree seed, split, metrics and the cost ratio | Get the data dictionary from Data Engineering | "Profiled data, found 4 traps (None = not tested, expired/hospice, sorted-by-patient time order, payer drift). Proposed shared standards. Need agreement on exclusions." |
 | **Tue: Build** | Run the baseline on v0.1. Fill `experiment_table.csv` in the shared format | Baseline model and contract to AI Engineering | "Baseline LR CV PR-AUC 0.213 against 0.114 no-skill. Contract sent to AI Eng." |
 | **Wed: Integrate** | Re-run on curated v1.0. Compare candidates. Peer-review another DS intern's notebook | Reconcile counts with Data Analytics KPI checkpoints | "Candidates compared on the same split. Reviewed X's notebook (2 comments). Counts reconcile with DE v1.0." |
-| **Thu: Test** | Freeze model and threshold by midday. Test `predict.py` inside AI Engineering's API. Rehearse | Final model package by midday | "Model frozen (p03-ds-v1.0). End-to-end call works. Fixed Y." |
+| **Thu: Test** | Freeze model and threshold by midday. Test `predict.py` inside AI Engineering's API. Rehearse | Final model package by midday | "Model frozen (readmission-ds-v1.0). End-to-end call works. Fixed Y." |
 | **Fri: Demo** | Individual contribution round plus the DS section of the shared demo | Final evidence pack and work log | Submit the checklist below |
 
 ## 3. Rubric map

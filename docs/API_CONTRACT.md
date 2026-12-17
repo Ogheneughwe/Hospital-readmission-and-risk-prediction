@@ -25,7 +25,7 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
   "predicted_class": 0,
   "threshold": 0.16,
   "message": "Estimated risk is below the follow-up threshold.",
-  "model_version": "p03-ds-v1.0",
+  "model_version": "readmission-ds-v1.0",
   "disclaimer": "Learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
 }
 ```

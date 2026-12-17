@@ -73,7 +73,7 @@ MODEL_CARD.md    requirements.txt
 
 ## How to run
 
-**Google Colab:** open `notebooks/Hospital_Readmission_DS_Pipeline.ipynb`, choose Runtime, then Run all, and upload `diabetic_data.csv` when asked. The run takes about 3 minutes. The last cell downloads `p03_ds_outputs.zip`.
+**Google Colab:** open `notebooks/Hospital_Readmission_DS_Pipeline.ipynb`, choose Runtime, then Run all, and upload `diabetic_data.csv` when asked. The run takes about 3 minutes. The last cell downloads `readmission_ds_outputs.zip`.
 
 **Locally:**
 ```bash
