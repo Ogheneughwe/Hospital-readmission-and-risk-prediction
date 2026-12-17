@@ -1,0 +1,30 @@
+# Individual evidence pack: Ogheneughwe Godwin AKISE (Data Science track)
+
+> Fill in the **Owned component** once the track lead assigns it on Monday. This repo contains the full DS pipeline. Mark below which section is mine and which parts I reviewed or integrated from teammates.
+
+## Owned component
+**Component:** `[ASSIGNED ON MONDAY]`
+**Task statement:** `[one sentence, e.g. "Train and compare at least two candidate classifiers on the agreed patient-aware split and report comparable CV metrics."]`
+
+## Component → evidence map
+| DS component (brief 9.2) | Notebook sections | Evidence files | Completion check |
+|---|---|---|---|
+| Target and feature specification | 2, 3, 4 | `src/readmit_features.py`, `missingness.csv`, decision log | Leakage assert passes. Target mapping matches the brief |
+| Baseline model | 6, 7 | `cv_folds.csv`, `baseline_logreg_pipeline.joblib` | LR CV PR-AUC 0.213, ROC-AUC 0.661 |
+| Candidate models | 7 | `experiment_table.csv`, figure 04 | Same split and metrics for DT, RF and XGBoost |
+| Evaluation and threshold | 8, 9, 10, 11 | `threshold_table.csv`, `confidence_intervals.csv`, `time_order_check.csv`, `fairness.csv`, figures 05 to 07 | Test used once. CIs reported. Threshold chosen on OOF |
+| Interpretation and packaging | 12, 13 | `permutation_importance.csv`, `readmission_pipeline.joblib`, `predict.py`, `input_schema.json`, `MODEL_CARD.md` | Fresh-process reload gives the same prediction |
+
+## Acceptance checks (brief 9.2), all asserted in the notebook
+- [x] No patient appears in both training and test partitions
+- [x] The test set is not used for tuning (selection and threshold on training CV only)
+- [x] The same preprocessing is used in training and API inference (one saved pipeline, verified in a fresh process)
+- [x] Results reproduce with a fixed random seed (42)
+
+## Joint work attribution
+| Item | My role | Others' role |
+|---|---|---|
+| Shared seed and split proportions | `[proposed / agreed]` | `[names]` |
+| Diagnosis grouping | Implemented the ICD-9 mapping | Data Analytics to confirm it matches A7 |
+| Curated data | Consumer | Data Engineering (owner) |
+| API contract | Drafted the DS side | AI Engineering (owner of routes and UI) |

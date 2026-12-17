@@ -1,0 +1,110 @@
+{
+  "chosen_model": "XGBoost (depth 5)",
+  "threshold": 0.16,
+  "cost_ratio_fn_fp": [
+    5,
+    1
+  ],
+  "threshold_sensitivity": {
+    "3:1": 0.24,
+    "5:1": 0.16,
+    "10:1": 0.09
+  },
+  "exclusions": {
+    "start_rows": 101766,
+    "expired_or_hospice": 2423,
+    "gender_unknown": 3,
+    "model_rows": 99340,
+    "model_patients": 69987,
+    "model_positive_rate": 0.1138916851218039
+  },
+  "split": {
+    "train_rows": 79473,
+    "test_rows": 19867,
+    "train_patients": 56036,
+    "test_patients": 13951,
+    "train_pos_rate": 0.11388773545732513,
+    "test_pos_rate": 0.1139074847737454,
+    "patient_overlap": 0
+  },
+  "cv": {
+    "XGBoost (depth 5)": {
+      "roc_auc_mean": 0.674,
+      "pr_auc_mean": 0.2313
+    },
+    "XGBoost (depth 3)": {
+      "roc_auc_mean": 0.673,
+      "pr_auc_mean": 0.2284
+    },
+    "Random Forest": {
+      "roc_auc_mean": 0.6702,
+      "pr_auc_mean": 0.2205
+    },
+    "Logistic Regression": {
+      "roc_auc_mean": 0.6608,
+      "pr_auc_mean": 0.2131
+    },
+    "Decision Tree (depth 8)": {
+      "roc_auc_mean": 0.6492,
+      "pr_auc_mean": 0.2038
+    },
+    "Decision Tree (depth 5)": {
+      "roc_auc_mean": 0.6475,
+      "pr_auc_mean": 0.1966
+    },
+    "No-skill (base rate)": {
+      "roc_auc_mean": 0.5,
+      "pr_auc_mean": 0.1139
+    }
+  },
+  "test": {
+    "roc_auc": 0.6712,
+    "pr_auc": 0.2347,
+    "recall": 0.3535,
+    "precision": 0.2277,
+    "f1": 0.277,
+    "flag_rate": 0.1769
+  },
+  "test_baseline_logreg": {
+    "roc_auc": 0.6617,
+    "pr_auc": 0.2202,
+    "recall": 0.3045,
+    "precision": 0.2356,
+    "f1": 0.2657,
+    "flag_rate": 0.1472
+  },
+  "test_confusion": {
+    "tn": 14890,
+    "fp": 2714,
+    "fn": 1463,
+    "tp": 800
+  },
+  "test_cost_units": {
+    "model": 10029,
+    "flag_nobody": 11315,
+    "flag_everyone": 17604
+  },
+  "time_ordered_test": {
+    "roc_auc": 0.6701,
+    "pr_auc": 0.2113,
+    "recall": 0.3443,
+    "precision": 0.2224,
+    "f1": 0.2702,
+    "flag_rate": 0.1734
+  },
+  "time_order_evidence": {
+    "file_sorted_by_patient_nbr": 1.0,
+    "later_more_inpatient": 0.7804,
+    "later_fewer_inpatient": 0.0451,
+    "first_row_any_readmission": 0.9831,
+    "last_row_any_readmission": 0.3041,
+    "target_lag1_autocorr": 0.0725
+  },
+  "acceptance_checks": {
+    "no_patient_overlap_train_test": true,
+    "test_used_once_not_for_tuning": true,
+    "same_preprocessing_train_and_inference": true,
+    "reproducible_with_seed": true,
+    "no_forbidden_fields_in_inputs": true
+  }
+}
