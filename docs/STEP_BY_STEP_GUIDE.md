@@ -1,7 +1,7 @@
 # Programme 03 step-by-step guide (Data Science track)
 
 ## 1. Colab setup (10 minutes)
-1. Upload `notebooks/P03_Readmission_DS_Pipeline.ipynb` to Colab (File, then Upload notebook).
+1. Upload `notebooks/Hospital_Readmission_DS_Pipeline.ipynb` to Colab (File, then Upload notebook).
 2. Choose Runtime, then Run all. When asked, upload `diabetic_data.csv`. The notebook creates `data/`, `src/` and `outputs/` itself.
 3. The run takes about 3 minutes on the free CPU runtime. Check that you see "Leakage assert passed", "Fresh-process reload: same prediction" and "Reproducible with seed 42".
 4. The last cell downloads `p03_ds_outputs.zip`. Save it to Drive under AMDOR ANALYTICS > Amdor Internship > Programme 03.

@@ -59,7 +59,7 @@ flowchart LR
 
 ```
 data/            diabetic_data.csv (raw; switch to the Data Engineering curated v1.0 when published)
-notebooks/       P03_Readmission_DS_Pipeline.ipynb  (executed, Run all ready)
+notebooks/       Hospital_Readmission_DS_Pipeline.ipynb  (executed, Run all ready)
 src/             readmit_features.py (feature builder used inside the saved model), predict.py (API helper)
 outputs/         figures/, models/, metrics.json, confidence_intervals.csv, experiment_table.csv,
                  cv_folds.csv, threshold_table.csv, fairness.csv, permutation_importance.csv,
@@ -73,12 +73,12 @@ MODEL_CARD.md    requirements.txt
 
 ## How to run
 
-**Google Colab:** open `notebooks/P03_Readmission_DS_Pipeline.ipynb`, choose Runtime, then Run all, and upload `diabetic_data.csv` when asked. The run takes about 3 minutes. The last cell downloads `p03_ds_outputs.zip`.
+**Google Colab:** open `notebooks/Hospital_Readmission_DS_Pipeline.ipynb`, choose Runtime, then Run all, and upload `diabetic_data.csv` when asked. The run takes about 3 minutes. The last cell downloads `p03_ds_outputs.zip`.
 
 **Locally:**
 ```bash
 pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute --inplace notebooks/P03_Readmission_DS_Pipeline.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/Hospital_Readmission_DS_Pipeline.ipynb
 python src/predict.py outputs/sample_request.json     # score one encounter with the saved model
 ```
 
