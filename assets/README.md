@@ -1,1 +1,1 @@
-Add the AMDOR logo here as amdor_logo.png (then uncomment the logo line at the top of README.md).
+AMDOR Analytics brand assets: amdor_logo.png (logo) and social_preview.png (GitHub social preview, 1280x640).

@@ -1,3 +1,5 @@
+<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+
 # AMDOR Analytics: Data Science hand-offs
 **AMDOR Analytics** · Hospital Readmission Risk Prediction · Ogheneughwe Godwin AKISE, Data Science track
 

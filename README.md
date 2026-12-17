@@ -1,5 +1,4 @@
-<!-- Add the AMDOR logo as assets/amdor_logo.png, then uncomment the next line -->
-<!-- <p align="center"><img src="assets/amdor_logo.png" width="180" alt="AMDOR Analytics"></p> -->
+<p align="center"><img src="assets/amdor_logo.png" width="200" alt="AMDOR Analytics"></p>
 
 # Hospital Readmission Risk Prediction
 ### AMDOR Analytics · Data Science track

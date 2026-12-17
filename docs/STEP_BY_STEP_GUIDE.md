@@ -1,3 +1,5 @@
+<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+
 # AMDOR Analytics step-by-step guide (Data Science track)
 
 **AMDOR Analytics** · Hospital Readmission Risk Prediction
@@ -77,5 +79,4 @@ Every hand-off, its due date and a ready-to-send message are in [HANDOFFS.md](HA
 - [ ] Open decisions recorded as agreed (or noted as still open)
 - [ ] API contract frozen and tested with AI Engineering
 - [ ] Shared report section and DS slides submitted
-- [ ] AMDOR logo added to `assets/`
 - [ ] Repo zip and notebook uploaded

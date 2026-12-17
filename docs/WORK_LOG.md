@@ -1,3 +1,5 @@
+<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+
 # Work log: Ogheneughwe Godwin AKISE, Data Science track
 
 **AMDOR Analytics** · Hospital Readmission Risk Prediction

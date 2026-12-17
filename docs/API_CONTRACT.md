@@ -1,3 +1,5 @@
+<img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+
 # AMDOR Analytics API contract: Data Science → AI Engineering (draft v1.0)
 
 **AMDOR Analytics** · Hospital Readmission Risk Prediction

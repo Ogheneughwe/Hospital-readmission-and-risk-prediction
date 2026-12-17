@@ -1,3 +1,5 @@
+<img src="assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
+
 # Model card: AMDOR Analytics hospital readmission risk (readmission-ds-v1.0)
 
 ## Overview
