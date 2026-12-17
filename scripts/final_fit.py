@@ -8,7 +8,10 @@ Rules agreed with the Data Science track:
 Run in the Python 3.11 library set that AI Engineering uses:
     python scripts/final_fit.py
 The script writes the threshold to outputs/final/threshold_record.json BEFORE any test patient is loaded.
-A second run is refused unless --reproduce is given, in which case it must reproduce the same numbers.
+A second run is refused unless --reproduce is given. --reproduce never touches the delivered files: it checks the
+saved model's checksum, refits into outputs/final/reproduce_check/ and compares the threshold exactly and the test
+metrics within a tolerance (0.002 for ROC-AUC and PR-AUC, 0.005 for threshold metrics), because refits on other
+operating systems can differ in the fourth decimal (floating point). Suggested by Koffi, 17 Dec 2026.
 """
 import argparse, hashlib, json, platform, sys
 from pathlib import Path
@@ -38,8 +41,18 @@ VERSION = "readmission-ds-v1.2-final"
 GRID = np.round(np.arange(0.02, 0.6001, 0.005), 3)          # threshold grid, fixed in advance
 FINAL = ROOT / "outputs/final"; MDIR = FINAL / "model"; FIG = ROOT / "outputs/figures"
 LOCK = FINAL / "test_scored.json"
-for d in (FINAL, MDIR, FIG):
+TOL = {"roc_auc": 0.002, "pr_auc": 0.002, "recall": 0.005, "precision": 0.005, "f1": 0.005, "flag_rate": 0.005}
+# In --reproduce mode every file is written to its own folder, so the delivered model and results are never overwritten
+OUT_DIR = FINAL / "reproduce_check" if args.reproduce else FINAL
+OUT_MDIR = OUT_DIR / "model" if args.reproduce else MDIR
+OUT_FIG = OUT_DIR if args.reproduce else FIG
+for d in (FINAL, MDIR, FIG, OUT_DIR, OUT_MDIR):
     d.mkdir(parents=True, exist_ok=True)
+if args.reproduce:
+    recorded = json.loads((FINAL / "final_metrics.json").read_text())
+    saved_sha = hashlib.sha256((MDIR / "readmission_pipeline.joblib").read_bytes()).hexdigest()
+    assert saved_sha == recorded["model_sha256"], "The delivered model file has changed since the final fit"
+    print("Check A: the delivered model file is unchanged (checksum matches the record).")
 if LOCK.exists() and not args.reproduce:
     sys.exit("The test set has already been scored once (outputs/final/test_scored.json). Use --reproduce to re-run and check.")
 
@@ -83,13 +96,13 @@ for k in range(1, 6):
     a, b = (trf.fold != k).values, (trf.fold == k).values
     p = make_pipeline().fit(trf.loc[a, X_COLS], trf.target[a]).predict_proba(trf.loc[b, X_COLS])[:, 1]
     cv.append({"fold": k, "roc_auc": roc_auc_score(trf.target[b], p), "pr_auc": average_precision_score(trf.target[b], p)})
-cv = pd.DataFrame(cv); cv.to_csv(FINAL / "cv_shared_folds_final_env.csv", index=False)
+cv = pd.DataFrame(cv); cv.to_csv(OUT_DIR / "cv_shared_folds_final_env.csv", index=False)
 print(f"CV on shared folds (this library set): PR-AUC {cv.pr_auc.mean():.4f}, ROC-AUC {cv.roc_auc.mean():.4f}")
 
 # ---------------------------------------------------------------- 2. fit once on all training patients
 model = make_pipeline().fit(tr[X_COLS], tr.target)
-joblib.dump(model, MDIR / "readmission_pipeline.joblib")
-model_sha = hashlib.sha256((MDIR / "readmission_pipeline.joblib").read_bytes()).hexdigest()
+joblib.dump(model, OUT_MDIR / "readmission_pipeline.joblib")
+model_sha = hashlib.sha256((OUT_MDIR / "readmission_pipeline.joblib").read_bytes()).hexdigest()
 
 # ---------------------------------------------------------------- 3. threshold once, on validation
 p_va = model.predict_proba(va[X_COLS])[:, 1]; y_va = va.target.values
@@ -98,7 +111,7 @@ for t in GRID:
     tn, fp, fn, tp = confusion_matrix(y_va, (p_va >= t).astype(int), labels=[0, 1]).ravel()
     rows.append({"threshold": t, "tp": tp, "fp": fp, "fn": fn, "tn": tn, "cost_5to1": COST_FN * fn + COST_FP * fp,
                  "flag_rate": (p_va >= t).mean(), "recall": tp / (tp + fn), "precision": tp / max(tp + fp, 1)})
-tt = pd.DataFrame(rows); tt.to_csv(FINAL / "threshold_table_validation.csv", index=False)
+tt = pd.DataFrame(rows); tt.to_csv(OUT_DIR / "threshold_table_validation.csv", index=False)
 THRESHOLD = float(tt.loc[tt["cost_5to1"].idxmin(), "threshold"])
 val_m = {k: round(float(v), 4) for k, v in metrics(y_va, p_va, THRESHOLD).items()}
 record = {"version": VERSION, "threshold": THRESHOLD, "rule": "minimum cost at 5 : 1 (missed : extra call) on validation; "
@@ -107,7 +120,8 @@ record = {"version": VERSION, "threshold": THRESHOLD, "rule": "minimum cost at 5
 rec_path = FINAL / "threshold_record.json"
 if args.reproduce:
     old = json.loads(rec_path.read_text())
-    assert old["threshold"] == THRESHOLD and old["model_sha256"] == model_sha, "Reproduction differs from the recorded fit"
+    assert old["threshold"] == THRESHOLD, f"Threshold differs: recorded {old['threshold']}, refit {THRESHOLD}"
+    print("Refit: same threshold", THRESHOLD, "| byte-identical model:", old["model_sha256"] == model_sha)
 else:
     rec_path.write_text(json.dumps(record, indent=2))
 print("Threshold fixed on validation:", THRESHOLD, val_m)
@@ -122,7 +136,7 @@ byp = pd.Series(te.patient_nbr).groupby(te.patient_nbr.values).indices; up = np.
 boot = pd.DataFrame([metrics(y_te[i], p_te[i], THRESHOLD) for i in
                      (np.concatenate([byp[u] for u in rng.choice(up, len(up))]) for _ in range(1000))])
 ci = pd.DataFrame({"estimate": pd.Series(test_m), "ci_low": boot.quantile(0.025), "ci_high": boot.quantile(0.975)})
-ci.index.name = "metric"; ci.round(4).to_csv(FINAL / "test_confidence_intervals.csv")
+ci.index.name = "metric"; ci.round(4).to_csv(OUT_DIR / "test_confidence_intervals.csv")
 pred = (p_te >= THRESHOLD).astype(int)
 tn, fp, fn, tp = confusion_matrix(y_te, pred, labels=[0, 1]).ravel()
 
@@ -134,7 +148,7 @@ te["third"] = pd.qcut(te.patient_nbr.rank(method="first"), 3, labels=["early", "
 thirds = te.groupby("third", observed=True).apply(lambda g: pd.Series({
     "encounters": len(g), "roc_auc": roc_auc_score(g.target, g.p), "pr_auc": average_precision_score(g.target, g.p),
     "recall": recall_score(g.target, g.pred)}))
-thirds.round(4).to_csv(FINAL / "test_time_thirds.csv")
+thirds.round(4).to_csv(OUT_DIR / "test_time_thirds.csv")
 te["age_group"] = pd.cut(te["age"].map(rf.age_to_years), [0, 50, 70, 100], labels=["<50", "50-69", "70+"], right=False)
 te["race_group"] = te["race"].replace({"?": "Missing"})
 fr = []
@@ -144,7 +158,7 @@ for col in ["gender", "race_group", "age_group"]:
         fr.append({"attribute": col.replace("_group", ""), "group": lvl, "encounters": len(g), "positives": pos,
                    "flag_rate": g.pred.mean(), "recall": recall_score(g.target, g.pred) if pos else np.nan,
                    "precision": precision_score(g.target, g.pred, zero_division=0), "reliable": pos >= 100})
-pd.DataFrame(fr).round(4).to_csv(FINAL / "test_fairness.csv", index=False)
+pd.DataFrame(fr).round(4).to_csv(OUT_DIR / "test_fairness.csv", index=False)
 missed = te[(te.target == 1) & (te.pred == 0)]; caught = te[(te.target == 1) & (te.pred == 1)]
 
 env = {"python": platform.python_version(), "scikit-learn": sklearn.__version__, "xgboost": xgboost.__version__,
@@ -167,9 +181,15 @@ out = {"version": VERSION, "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 r
        "test_caught_with_no_prior_inpatient": round(float((caught.number_inpatient == 0).mean()), 4),
        "rows": {"train": len(tr), "validation": len(va), "test": len(te)}, "model_sha256": model_sha}
 if args.reproduce:
-    old = json.loads((FINAL / "final_metrics.json").read_text())
-    assert old["test"] == out["test"], "Reproduction gives different test numbers"
-    print("Reproduced: identical test numbers.")
+    diffs = {m: round(abs(out["test"][m] - recorded["test"][m]), 4) for m in TOL}
+    report = {"delivered_model_unchanged": True, "threshold_identical": True,
+              "refit_byte_identical": recorded["model_sha256"] == model_sha, "abs_differences": diffs, "tolerance": TOL,
+              "within_tolerance": all(diffs[m] <= TOL[m] for m in TOL), "environment": out["environment"]}
+    (OUT_DIR / "reproduce_report.json").write_text(json.dumps(report, indent=2))
+    print("Test metric differences:", diffs)
+    assert report["within_tolerance"], "Reproduction is outside the tolerance"
+    print("Reproduced: identical test numbers." if diffs == {m: 0.0 for m in TOL} and report["refit_byte_identical"]
+          else "Reproduced within tolerance (floating-point differences only).")
 else:
     (FINAL / "final_metrics.json").write_text(json.dumps(out, indent=2))
     LOCK.write_text(json.dumps({"scored_once": True, "version": VERSION, "model_sha256": model_sha}, indent=2))
@@ -182,7 +202,7 @@ config = {"model_version": VERSION, "model": out["model"], "threshold": THRESHOL
           "inputs": X_COLS, "excluded_fields": {**rf.EXCLUDED_FIELDS, **{c: "removed by grouped CV on train (team decision)" for c in rf.FINAL_DROPPED_RAW}},
           "excluded_discharge_ids": rf.EXCLUDED_DISCHARGE_IDS, "allowed_values": allowed, "numeric_ranges": ranges,
           "seed": SEED, "environment": env, "split": "team split_assignment.csv; fitted on train only"}
-(MDIR / "model_config.json").write_text(json.dumps(config, indent=2))
+(OUT_MDIR / "model_config.json").write_text(json.dumps(config, indent=2))
 optional = set(rf.MED_COLS + ["A1Cresult", "medical_specialty", "diag_2", "diag_3"])
 schema = {"title": "ReadmissionRequest", "type": "object", "required": [f for f in X_COLS if f not in optional],
           "properties": {**{f: {"type": "number", "minimum": ranges[f][0], "maximum": ranges[f][1]} for f in rf.RAW_NUMERIC},
@@ -190,10 +210,10 @@ schema = {"title": "ReadmissionRequest", "type": "object", "required": [f for f 
                                 else {"type": "string", "enum": allowed[f]}) for f in allowed},
                          **{f: {"type": "string", "description": "ICD-9 or specialty code; '?' if unknown"}
                             for f in ["medical_specialty", "diag_1", "diag_2", "diag_3"]}}}
-(FINAL / "input_schema.json").write_text(json.dumps(schema, indent=2))
+(OUT_DIR / "input_schema.json").write_text(json.dumps(schema, indent=2))
 sample = {k: (int(v) if isinstance(v, (np.integer,)) else v) for k, v in va.loc[0, X_COLS].to_dict().items()}
-(FINAL / "sample_request.json").write_text(json.dumps(sample, indent=2))
-(FINAL / "sample_expected_probability.json").write_text(json.dumps({"probability_readmit_30d": round(float(p_va[0]), 4)}))
+(OUT_DIR / "sample_request.json").write_text(json.dumps(sample, indent=2))
+(OUT_DIR / "sample_expected_probability.json").write_text(json.dumps({"probability_readmit_30d": round(float(p_va[0]), 4)}))
 
 # figure: final test evaluation (AMDOR colours, no grid)
 import matplotlib; matplotlib.use("Agg")
@@ -215,5 +235,5 @@ ax[1].plot(fpr, tpr, color=ORANGE, label=f"ROC-AUC {test_m['roc_auc']:.3f}"); ax
 ax[1].set_xlabel("False positive rate"); ax[1].set_ylabel("Recall"); ax[1].legend(frameon=False); ax[1].set_title("ROC (test)", fontweight="bold")
 ax[2].plot(rcl, prc, color=ORANGE, label=f"PR-AUC {test_m['pr_auc']:.3f}"); ax[2].axhline(y_te.mean(), color=GREY, lw=0.8)
 ax[2].set_xlabel("Recall"); ax[2].set_ylabel("Precision"); ax[2].legend(frameon=False); ax[2].set_title("Precision-recall (test)", fontweight="bold")
-plt.tight_layout(); plt.savefig(FIG / "09_final_test_evaluation.png", dpi=150, bbox_inches="tight")
+plt.tight_layout(); plt.savefig(OUT_FIG / "09_final_test_evaluation.png", dpi=150, bbox_inches="tight")
 print(json.dumps({"test": out["test"], "ci": out["test_ci95"], "confusion": out["test_confusion"]}, indent=1))

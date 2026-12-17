@@ -138,7 +138,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/Hospital_Readmissi
 python src/predict.py outputs/sample_request.json     # score one encounter with the saved model
 ```
 
-**Final model:** `python scripts/final_fit.py` in the Python 3.11 set (`pip install -r requirements-inference.txt`). The test is already scored once and locked. `--reproduce` re-runs it and checks for identical numbers.
+**Final model:** `python scripts/final_fit.py` in the Python 3.11 set (`pip install -r requirements-inference.txt`). The test is already scored once and locked. `--reproduce` checks the delivered model's checksum and refits into a separate folder, comparing within a small tolerance, so it works on Windows as well as Linux.
 
 ## Decisions and traps
 

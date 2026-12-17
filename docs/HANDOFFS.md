@@ -5,7 +5,7 @@ Hospital Readmission Risk Prediction · Ogheneughwe Godwin AKISE, Data Science t
 
 This is the single place to track every hand-off the brief asks of the Data Science track. Update the **Status** column as each one is sent or received, and record it in `WORK_LOG.md` too.
 
-> **Team position (17 Dec 2026, evening).** By the rule fixed in advance, the DS track chose my XGBoost model (37-input version, 38 raw fields) over Koffi's v1.1. I did the final fit in AI Engineering's Python 3.11 set, set the threshold once on validation (0.16) and scored the test once (ROC-AUC 0.669, PR-AUC 0.227). Koffi builds the package, confirms the numbers and runs T1 to T7 with AI Engineering.
+> **Team position (17 Dec 2026, evening).** By the rule fixed in advance, the DS track chose my XGBoost model (37-input version, 38 raw fields) over Koffi's v1.1. I did the final fit in AI Engineering's Python 3.11 set, set the threshold once on validation (0.16) and scored the test once (ROC-AUC 0.669, PR-AUC 0.227). Koffi builds the package, confirms the numbers and runs T1 to T7 with AI Engineering. **Update, 17 Dec late:** Koffi checked the package: the saved model works on his laptop, his independent build is the same model, and the threshold stays 0.16.
 
 ## 1. Hand-offs I send
 
@@ -13,7 +13,7 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 |---|---|---|---|---|---|---|
 | S1 | Input/output contract (DS side) | AI Engineering, Koffi | Mon to Tue | `docs/API_CONTRACT.md`, `outputs/final/input_schema.json`, `outputs/final/sample_request.json`, `outputs/final/sample_response.json` | **Ready (final)**: 13 required and 25 optional fields | Sample request returns probability 0.1044, class 0, threshold 0.16 |
 | S2 | Baseline model | AI Engineering | Tue | `outputs/models/baseline_logreg_pipeline.joblib`, `src/readmit_features.py` | **Ready (v1.1)**, for mock wiring only | Loads with the pinned versions and scores the sample request |
-| S3 | Final model, preprocessing and threshold | Koffi (packages it), then AI Engineering | Thu midday | `outputs/final/model/readmission_pipeline.joblib`, `outputs/final/model/model_config.json`, `src/`, `requirements-inference.txt` | **Ready (final, 17 Dec)**. Fitted in Python 3.11; threshold 0.16; test scored once | Koffi confirms the numbers independently; `python src/predict.py outputs/final/sample_request.json` gives the sample response; T1 to T7 pass |
+| S3 | Final model, preprocessing and threshold | Koffi (packages it), then AI Engineering | Thu midday | `outputs/final/model/readmission_pipeline.joblib`, `outputs/final/model/model_config.json`, `src/`, `requirements-inference.txt` | **Checked by Koffi (17 Dec)**: saved model gives 0.1044 on his laptop; his independent build matches (max difference 0.00000003); threshold 0.16 agreed | T1 to T7 with AI Engineering (Koffi builds the package) |
 | S4 | Shared modelling standards | DS track | Mon | Decision log (notebook section 3.2) | **Agreed 17 Dec** (peer review) | All DS interns use the same split, inputs, metrics and threshold |
 | S5 | Comparison table row | DS track | Tue to Wed | `outputs/comparison_table.csv`, `outputs/experiment_table.csv`, `outputs/cv_folds.csv` | **Ready (v1.1)**, shared split | Same patients, metrics and threshold as Koffi's reference row |
 | S6 | Count checkpoints | Data Analytics, Data Engineering | Tue to Wed | Section 3 below | **Ready** | Counts match their KPI checkpoints and the data-quality report |
@@ -22,7 +22,8 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 | S9 | Final evidence pack and work log | Track lead | Fri | `docs/EVIDENCE_PACK.md`, `docs/WORK_LOG.md` | Fill in during the week | Owned component and all five days completed |
 | S10 | Peer review of Koffi's package | Koffi (DS track) | Wed | `Reply_to_Koffi.pdf`, `Reply_to_Koffi_Inputs.pdf`, `Reply_to_Koffi_Folds.pdf` | **Sent 17 Dec** | Koffi agreed all points, redid the input choice on CV, adopted the 3 rules and sent the folds |
 | S11 | My scores on the shared folds | Koffi (DS track) | Thu | `outputs/cv_shared_folds.csv`, `outputs/model_decision_shared_folds.json` | **Ready** | Two new columns for his Table 2, same folds, paired by fold |
-| S12 | Final fit results for independent check | Koffi (DS track) | Thu | `outputs/final/` (final_metrics.json, test_confidence_intervals.csv, threshold_record.json, test_fairness.csv, test_time_thirds.csv), `scripts/final_fit.py` | **Ready** | Koffi re-runs `final_fit.py --reproduce` in the 3.11 set and gets identical numbers |
+| S12 | Final fit results for independent check | Koffi (DS track) | Thu | `outputs/final/`, `scripts/final_fit.py` | **Done**: reproduces exactly on Linux; within 0.0006 PR-AUC on Windows. Check mode now uses a tolerance and never overwrites the delivered model (his suggestion) | Koffi runs `final_fit.py --reproduce` on any computer |
+| S13 | Watch points for the report and decks | Koffi (DS track) | Fri | `MODEL_CARD.md` (fairness, time thirds, limitations) | **Agreed**: Koffi adds the time thirds, the gender recall gap and first-time admissions | In the shared report and decks |
 
 ## 2. Hand-offs I receive
 

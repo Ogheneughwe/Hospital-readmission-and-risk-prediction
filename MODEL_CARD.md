@@ -29,7 +29,8 @@
 ## How it was chosen and evaluated (team rules)
 1. **Every choice by grouped CV on the training patients:** 5 shared folds (48,988 patients, 69,538 encounters). In this library set the model scores mean PR-AUC 0.229 and ROC-AUC 0.670, against 0.220 and 0.668 for Koffi's v1.1.
 2. **Validation once, for the threshold:** fitted once on all 69,538 training encounters, then the threshold was set on 14,899 validation encounters. It was written to `threshold_record.json` before any test patient was loaded.
-3. **Test once, at the end:** 14,906 encounters. A lock file prevents a second scoring, and a `--reproduce` run gave identical numbers.
+3. **Test once, at the end:** 14,906 encounters. A lock file prevents a second scoring.
+4. **Independent check (Koffi, 17 Dec):** the saved model gives the expected answer on his Windows laptop (probability 0.1044). His own build gives the same probabilities, with a largest difference of 0.00000003 and identical decisions on every test record. The refit reproduces exactly on Linux, and within 0.0006 PR-AUC on Windows.
 
 | Metric (test, n = 14,906) | Value | 95% CI (patient bootstrap, 1,000×) |
 |---|---|---|
@@ -66,7 +67,7 @@ Asian (4 positives), Hispanic (23), Other (18) and Missing race (28) are too sma
 * The model inherits whatever recording and access patterns existed in the source hospitals.
 
 ## Reproducibility
-Run `python scripts/final_fit.py` in the Python 3.11 set (`requirements-inference.txt`). Seed 42 throughout. A second run is refused because the test is locked; `--reproduce` re-runs it and asserts identical numbers. The saved model's SHA-256 is recorded in `outputs/final/final_metrics.json`.
+Run `python scripts/final_fit.py` in the Python 3.11 set (`requirements-inference.txt`). Seed 42 throughout. A second run is refused because the test is locked. `--reproduce` never touches the delivered files. It checks the saved model's checksum, refits into `outputs/final/reproduce_check/` and compares the threshold exactly and the test metrics within a tolerance (0.002 for ROC-AUC and PR-AUC). This is because refits on Windows differ in the fourth decimal (floating point), as Koffi found. The saved model's SHA-256 is recorded in `outputs/final/final_metrics.json`.
 
 ## Version history
 * **v1.2-final:** 38 raw inputs, fitted in the Python 3.11 set, threshold 0.16 on validation, test scored once.
