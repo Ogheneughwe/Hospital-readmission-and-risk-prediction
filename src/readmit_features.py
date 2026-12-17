@@ -15,7 +15,7 @@ MED_COLS = ["metformin", "repaglinide", "nateglinide", "chlorpropamide", "glimep
 RAW_NUMERIC = ["time_in_hospital", "num_lab_procedures", "num_procedures", "num_medications",
                "number_outpatient", "number_emergency", "number_inpatient", "number_diagnoses"]
 
-RAW_CATEGORICAL = ["gender", "age", "admission_type_id", "discharge_disposition_id",
+RAW_CATEGORICAL = ["age", "admission_type_id", "discharge_disposition_id",
                    "admission_source_id", "medical_specialty", "diag_1", "diag_2", "diag_3",
                    "max_glu_serum", "A1Cresult", "change", "diabetesMed"]
 
@@ -26,6 +26,7 @@ EXCLUDED_FIELDS = {
     "patient_nbr": "grouping key only, never a feature",
     "readmitted": "target source (post-outcome)",
     "race": "sensitive attribute; kept for fairness checks only",
+    "gender": "sensitive attribute; removed in v1.1 (adds < 0.001 ROC-AUC); fairness checks only",
     "weight": "96.9% missing",
     "payer_code": "39.6% missing, administrative, missingness drifts strongly with row order",
     "examide": "constant",
@@ -38,7 +39,7 @@ EXCLUDED_DISCHARGE_IDS = [11, 13, 14, 19, 20, 21]
 NUM_OUT = ["age_years", "time_in_hospital", "num_lab_procedures", "num_procedures",
            "num_medications", "number_outpatient", "number_emergency", "number_inpatient",
            "number_diagnoses", "total_prior_visits", "n_meds_changed", "n_meds_active"]
-CAT_OUT = ["gender", "admission_type_id", "discharge_disposition_id", "admission_source_id",
+CAT_OUT = ["admission_type_id", "discharge_disposition_id", "admission_source_id",
            "medical_specialty", "diag_1_group", "diag_2_group", "diag_3_group",
            "max_glu_serum", "A1Cresult", "change", "diabetesMed"] + MED_COLS
 
@@ -94,7 +95,7 @@ def build_features(df):
     meds = df[MED_COLS].astype(str)
     X["n_meds_changed"] = meds.isin(["Up", "Down"]).sum(axis=1)
     X["n_meds_active"] = meds.isin(["Up", "Down", "Steady"]).sum(axis=1)
-    for c in ["gender", "admission_type_id", "discharge_disposition_id", "admission_source_id",
+    for c in ["admission_type_id", "discharge_disposition_id", "admission_source_id",
               "max_glu_serum", "A1Cresult", "change", "diabetesMed"] + MED_COLS:
         X[c] = df[c].astype(str)
     X["medical_specialty"] = df["medical_specialty"].astype(str).replace({"?": "Missing", "nan": "Missing"})

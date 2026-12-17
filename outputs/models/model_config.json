@@ -1,7 +1,9 @@
 {
-  "model_version": "readmission-ds-v1.0",
+  "model_version": "readmission-ds-v1.1",
+  "split": "team split_assignment.csv (train only)",
   "model": "XGBoost (depth 5)",
-  "threshold": 0.16,
+  "threshold": 0.155,
+  "threshold_source": "team agreed 17 Dec 2026",
   "cost_ratio_fn_fp": [
     5,
     1
@@ -16,7 +18,6 @@
     "number_emergency",
     "number_inpatient",
     "number_diagnoses",
-    "gender",
     "age",
     "admission_type_id",
     "discharge_disposition_id",
@@ -55,6 +56,7 @@
     "patient_nbr": "grouping key only, never a feature",
     "readmitted": "target source (post-outcome)",
     "race": "sensitive attribute; kept for fairness checks only",
+    "gender": "sensitive attribute; removed in v1.1 (adds < 0.001 ROC-AUC); fairness checks only",
     "weight": "96.9% missing",
     "payer_code": "39.6% missing, administrative, missingness drifts strongly with row order",
     "examide": "constant",
@@ -69,10 +71,6 @@
     21
   ],
   "allowed_values": {
-    "gender": [
-      "Female",
-      "Male"
-    ],
     "age": [
       "[0-10)",
       "[10-20)",
@@ -122,6 +120,7 @@
       "1",
       "10",
       "11",
+      "13",
       "14",
       "17",
       "2",
@@ -186,8 +185,7 @@
       "Up"
     ],
     "acetohexamide": [
-      "No",
-      "Steady"
+      "No"
     ],
     "glipizide": [
       "Down",
@@ -226,8 +224,7 @@
     "miglitol": [
       "Down",
       "No",
-      "Steady",
-      "Up"
+      "Steady"
     ],
     "troglitazone": [
       "No",
@@ -235,8 +232,7 @@
     ],
     "tolazamide": [
       "No",
-      "Steady",
-      "Up"
+      "Steady"
     ],
     "insulin": [
       "Down",
@@ -255,7 +251,8 @@
       "Steady"
     ],
     "glimepiride-pioglitazone": [
-      "No"
+      "No",
+      "Steady"
     ],
     "metformin-rosiglitazone": [
       "No",

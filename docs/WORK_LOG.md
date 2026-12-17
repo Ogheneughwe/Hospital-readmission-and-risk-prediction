@@ -4,22 +4,27 @@
 
 **AMDOR Analytics** · Hospital Readmission Risk Prediction
 
-Each day's entry is drafted from the brief's day plan. At the end of each day, change the status to **Done**, edit anything that went differently, and add names to the hand-offs.
+Rows marked **Planned** are drafted from the brief's day plan. At the end of each day, change the status to **Done**, edit anything that went differently, and add names to the hand-offs.
 
 | Day | Status | Work completed | Decisions made | Tools | Blockers | Hand-offs / collaboration |
 |---|---|---|---|---|---|---|
-| Pre-work (Thu 17 Dec) | Done | Profiled raw data. Built the full DS pipeline notebook. Pushed the repo to GitHub | Proposed: exclude expired or hospice discharges, drop payer_code and weight, race for fairness only, 5 : 1 cost ratio | Python, pandas, scikit-learn, XGBoost, Colab, Git | Curated data not yet published | Draft API contract ready for AI Engineering |
 | Mon: Launch | Planned | Confirmed my modelling component, success criteria and dependencies. Shared the decision log with the DS track | Agreed the shared target (<30 = 1), patient-aware split, seed 42, metrics and modelling standards | Colab, pandas | Waiting for the data dictionary | Received the data dictionary and target mapping from Data Engineering. Started the API contract with AI Engineering |
 | Tue: Build | Planned | Ran the baseline Logistic Regression on curated v0.1. Logged results in the shared experiment table | Kept the threshold choice on training CV only. Confirmed which fields go in the API contract | scikit-learn, pandas | v0.1 due at midday | Sent the input/output contract and baseline model to AI Engineering. Posted the first evidence to the track lead |
 | Wed: Integrate | Planned | Re-ran on curated v1.0 and compared candidate models. Peer-reviewed another DS intern's notebook | Selected the model by CV PR-AUC (simplest within one standard error). Agreed the exclusions with Data Engineering | scikit-learn, XGBoost | Reconciling row counts with v1.0 | Reconciled counts with Data Analytics KPI checkpoints. Gave peer-review comments |
-| Thu: Test | Planned | Froze the final model and threshold. Tested `predict.py` with the AI Engineering API. Logged defects and fixes | Froze threshold 0.16 (or the agreed value) and model version readmission-ds-v1.0 | joblib, Python, API test calls | Version match between my environment and the API | Final model, preprocessing and threshold to AI Engineering by midday. Joined the end-to-end rehearsal |
+| Thu 17 Dec | Done | Built the DS pipeline notebook and pushed the repo to GitHub. Reviewed Koffi's DS package: reproduced all his checks with his pinned versions and compared both models on the same validation patients (tied: ROC-AUC 0.684 vs 0.681). Sent my review and a follow-up on the 4 inputs (PDFs). Re-ran my pipeline in the team v1.1 setup and added my row to the comparison table (validation ROC-AUC 0.683, PR-AUC 0.245) | Agreed with Koffi: his split as team standard, 99,343 encounters, gender dropped, threshold 0.155, test locked until the joint decision, Koffi's v1.0.0 stays the reference. Diagnosis grouping goes to Data Analytics | Python, pandas, scikit-learn, XGBoost, Colab, Git, PDF | Koffi's notebook and the names of the 4 inputs to drop not yet received | Received Koffi's shared split and reference results. Sent review to Koffi. Comparison row ready for the DS track |
 | Fri: Demo | Planned | Presented my component in the individual contribution round. Contributed DS slides to the shared demo | Final limitations and next steps agreed with the DS track | PowerPoint, GitHub | None expected | Final evidence pack and work log handed in to the track lead |
 
 Hand-off details and ready-to-send messages are in [HANDOFFS.md](HANDOFFS.md).
 
-## Open decisions to agree with the DS track
-1. Exclude the 2,423 expired or hospice encounters? (needs Data Engineering too)
-2. Drop `payer_code`, and keep `race` out of the model?
-3. Cost ratio (5 : 1 proposed) and therefore the threshold (0.16)
-4. Seed 42 and an 80/20 patient split as the shared standard?
-5. Make the ICD-9 diagnosis grouping identical to the Data Analytics mapping
+## Decisions agreed with the DS track (17 Dec)
+1. Shared split `split_assignment.csv` (70/15/15 by patient, seed 42) and 99,343 modelling encounters
+2. Expired or hospice discharges excluded; `payer_code` dropped; `race` and `gender` not model inputs
+3. Operating threshold 0.155 (my 5 : 1 cost rule gives 0.17, close to it)
+4. Test set scored once, only after the joint decision
+5. Koffi's v1.0.0 stays the reference until v1.1 is checked
+
+## Still open
+1. Diagnosis grouping: Data Analytics to choose (Strack et al., 2014 if no preference)
+2. The 4 inputs Koffi proposes to drop, and whether they were chosen on CV or validation
+3. Library versions for the service (AI Engineering chooses; DS refits and re-verifies)
+4. Joint decision on the final model

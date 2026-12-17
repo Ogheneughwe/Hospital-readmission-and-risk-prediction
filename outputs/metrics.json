@@ -1,110 +1,173 @@
 {
+  "version": "readmission-ds-v1.1",
   "chosen_model": "XGBoost (depth 5)",
-  "threshold": 0.16,
-  "cost_ratio_fn_fp": [
-    5,
-    1
-  ],
-  "threshold_sensitivity": {
-    "3:1": 0.24,
-    "5:1": 0.16,
+  "inputs": 41,
+  "threshold": 0.155,
+  "threshold_source": "team agreed 17 Dec 2026",
+  "cost_rule_thresholds_5to1": {
+    "train_oof": 0.17,
+    "validation": 0.17
+  },
+  "threshold_sensitivity_train_oof": {
+    "3:1": 0.27,
+    "5:1": 0.17,
     "10:1": 0.09
   },
   "exclusions": {
     "start_rows": 101766,
     "expired_or_hospice": 2423,
-    "gender_unknown": 3,
-    "model_rows": 99340,
-    "model_patients": 69987,
-    "model_positive_rate": 0.1138916851218039
+    "model_rows": 99343,
+    "model_patients": 69990,
+    "model_positive_rate": 0.11388824577474005
   },
   "split": {
-    "train_rows": 79473,
-    "test_rows": 19867,
-    "train_patients": 56036,
-    "test_patients": 13951,
-    "train_pos_rate": 0.11388773545732513,
-    "test_pos_rate": 0.1139074847737454,
-    "patient_overlap": 0
+    "train": {
+      "encounters": 69538,
+      "patients": 48988,
+      "positive_rate": 0.1139
+    },
+    "validation": {
+      "encounters": 14899,
+      "patients": 10509,
+      "positive_rate": 0.1138
+    },
+    "test": {
+      "encounters": 14906,
+      "patients": 10493,
+      "positive_rate": 0.114
+    },
+    "patients_in_two_sets": 0
   },
   "cv": {
     "XGBoost (depth 5)": {
-      "roc_auc_mean": 0.674,
-      "pr_auc_mean": 0.2313
+      "cv_roc_auc": 0.6704,
+      "cv_pr_auc": 0.2298
     },
     "XGBoost (depth 3)": {
-      "roc_auc_mean": 0.673,
-      "pr_auc_mean": 0.2284
+      "cv_roc_auc": 0.6701,
+      "cv_pr_auc": 0.2274
     },
     "Random Forest": {
-      "roc_auc_mean": 0.6702,
-      "pr_auc_mean": 0.2205
+      "cv_roc_auc": 0.6677,
+      "cv_pr_auc": 0.2185
     },
     "Logistic Regression": {
-      "roc_auc_mean": 0.6608,
-      "pr_auc_mean": 0.2131
+      "cv_roc_auc": 0.6592,
+      "cv_pr_auc": 0.2133
     },
     "Decision Tree (depth 8)": {
-      "roc_auc_mean": 0.6492,
-      "pr_auc_mean": 0.2038
+      "cv_roc_auc": 0.6491,
+      "cv_pr_auc": 0.2022
     },
     "Decision Tree (depth 5)": {
-      "roc_auc_mean": 0.6475,
-      "pr_auc_mean": 0.1966
+      "cv_roc_auc": 0.6462,
+      "cv_pr_auc": 0.1969
     },
     "No-skill (base rate)": {
-      "roc_auc_mean": 0.5,
-      "pr_auc_mean": 0.1139
+      "cv_roc_auc": 0.5,
+      "cv_pr_auc": 0.1139
     }
   },
-  "test": {
-    "roc_auc": 0.6712,
-    "pr_auc": 0.2347,
-    "recall": 0.3535,
-    "precision": 0.2277,
-    "f1": 0.277,
-    "flag_rate": 0.1769
+  "validation": {
+    "roc_auc": 0.6831,
+    "pr_auc": 0.2446,
+    "recall": 0.3894,
+    "precision": 0.2337,
+    "f1": 0.2921,
+    "flag_rate": 0.1895
   },
-  "test_baseline_logreg": {
-    "roc_auc": 0.6617,
-    "pr_auc": 0.2202,
-    "recall": 0.3045,
-    "precision": 0.2356,
-    "f1": 0.2657,
-    "flag_rate": 0.1472
+  "validation_ci": {
+    "roc_auc": [
+      0.6669,
+      0.6995
+    ],
+    "pr_auc": [
+      0.2169,
+      0.2718
+    ],
+    "recall": [
+      0.3556,
+      0.4249
+    ],
+    "precision": [
+      0.2123,
+      0.2548
+    ],
+    "f1": [
+      0.2673,
+      0.3172
+    ],
+    "flag_rate": [
+      0.1793,
+      0.2008
+    ]
   },
-  "test_confusion": {
-    "tn": 14890,
-    "fp": 2714,
-    "fn": 1463,
-    "tp": 800
+  "validation_baseline_logreg": {
+    "roc_auc": 0.672,
+    "pr_auc": 0.2259,
+    "recall": 0.3304,
+    "precision": 0.2466,
+    "f1": 0.2824,
+    "flag_rate": 0.1524
   },
-  "test_cost_units": {
-    "model": 10029,
-    "flag_nobody": 11315,
-    "flag_everyone": 17604
+  "validation_confusion": {
+    "tn": 11040,
+    "fp": 2164,
+    "fn": 1035,
+    "tp": 660
   },
-  "time_ordered_test": {
-    "roc_auc": 0.6701,
-    "pr_auc": 0.2113,
-    "recall": 0.3443,
-    "precision": 0.2224,
-    "f1": 0.2702,
-    "flag_rate": 0.1734
+  "validation_cost_units": {
+    "model": 7339,
+    "flag_nobody": 8475,
+    "flag_everyone": 13204
+  },
+  "validation_calibration_max_gap": 0.0119,
+  "time_check_validation_thirds": {
+    "early": {
+      "encounters": 4967.0,
+      "positive_rate": 0.1091,
+      "roc_auc": 0.6828,
+      "pr_auc": 0.2436,
+      "recall": 0.3635
+    },
+    "middle": {
+      "encounters": 4966.0,
+      "positive_rate": 0.1104,
+      "roc_auc": 0.6901,
+      "pr_auc": 0.2457,
+      "recall": 0.3869
+    },
+    "late": {
+      "encounters": 4966.0,
+      "positive_rate": 0.1218,
+      "roc_auc": 0.6758,
+      "pr_auc": 0.2506,
+      "recall": 0.4149
+    }
   },
   "time_order_evidence": {
-    "file_sorted_by_patient_nbr": 1.0,
+    "file_sorted_by_patient_nbr": true,
     "later_more_inpatient": 0.7804,
     "later_fewer_inpatient": 0.0451,
     "first_row_any_readmission": 0.9831,
     "last_row_any_readmission": 0.3041,
     "target_lag1_autocorr": 0.0725
   },
+  "missed_with_no_prior_inpatient": 0.6879,
+  "koffi_v100_validation_reference": {
+    "val_roc_auc": 0.6806,
+    "val_pr_auc": 0.243,
+    "val_recall": 0.4118,
+    "val_precision": 0.2363,
+    "val_flag_rate": 0.1983
+  },
+  "test": "locked until joint decision",
   "acceptance_checks": {
-    "no_patient_overlap_train_test": true,
-    "test_used_once_not_for_tuning": true,
+    "no_patient_in_two_sets": true,
+    "test_not_used_for_choices": true,
     "same_preprocessing_train_and_inference": true,
     "reproducible_with_seed": true,
-    "no_forbidden_fields_in_inputs": true
+    "no_forbidden_fields_in_inputs": true,
+    "team_split_and_99343_encounters": true
   }
 }

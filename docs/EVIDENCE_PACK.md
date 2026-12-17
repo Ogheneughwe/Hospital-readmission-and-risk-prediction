@@ -14,21 +14,22 @@
 | DS component (brief 9.2) | Notebook sections | Evidence files | Completion check |
 |---|---|---|---|
 | Target and feature specification | 2, 3, 4 | `src/readmit_features.py`, `missingness.csv`, decision log | Leakage assert passes. Target mapping matches the brief |
-| Baseline model | 6, 7 | `cv_folds.csv`, `baseline_logreg_pipeline.joblib` | LR CV PR-AUC 0.213, ROC-AUC 0.661 |
-| Candidate models | 7 | `experiment_table.csv`, figure 04 | Same split and metrics for DT, RF and XGBoost |
-| Evaluation and threshold | 8, 9, 10, 11 | `threshold_table.csv`, `confidence_intervals.csv`, `time_order_check.csv`, `fairness.csv`, figures 05 to 07 | Test used once. CIs reported. Threshold chosen on OOF |
+| Baseline model | 6, 7 | `cv_folds.csv`, `baseline_logreg_pipeline.joblib` | LR CV PR-AUC 0.213, ROC-AUC 0.659; validation 0.226 / 0.672 (team split) |
+| Candidate models | 7 | `experiment_table.csv`, `comparison_table.csv`, figure 04 | Same team split, metrics and threshold for DT, RF, XGBoost and Koffi's reference |
+| Evaluation and threshold | 8, 9, 10, 11 | `threshold_table.csv`, `confidence_intervals.csv`, `time_order_check.csv`, `fairness.csv`, figures 05 to 07 | Validation CIs reported. Team threshold 0.155 checked against the cost rule. Test locked until the joint decision |
 | Interpretation and packaging | 12, 13 | `permutation_importance.csv`, `readmission_pipeline.joblib`, `predict.py`, `input_schema.json`, `MODEL_CARD.md` | Fresh-process reload gives the same prediction |
 
 ## Acceptance checks (brief 9.2), all asserted in the notebook
 - [x] No patient appears in both training and test partitions
-- [x] The test set is not used for tuning (selection and threshold on training CV only)
+- [x] The test set is not used for tuning (selection on training CV, comparison on validation, test locked)
 - [x] The same preprocessing is used in training and API inference (one saved pipeline, verified in a fresh process)
 - [x] Results reproduce with a fixed random seed (42)
 
 ## Joint work attribution
 | Item | My role | Others' role |
 |---|---|---|
-| Shared seed and split proportions | `[proposed / agreed]` | `[names]` |
+| Shared split (`split_assignment.csv`) | Reproduced and adopted it; compared both models on it | Koffi (author) |
+| Peer review | Reviewed Koffi's package: reproduced all checks, like-for-like comparison, 3 suggestions for v1.1 | Koffi agreed all points |
 | Diagnosis grouping | Implemented the ICD-9 mapping | Data Analytics to confirm it matches A7 |
 | Curated data | Consumer | Data Engineering (owner) |
 | API contract | Drafted the DS side | AI Engineering (owner of routes and UI) |

@@ -6,43 +6,63 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-455F51)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-pipeline-63A537)
 ![XGBoost](https://img.shields.io/badge/XGBoost-chosen%20model-D9730F)
-![Colab](https://img.shields.io/badge/Google%20Colab-ready-63A537)
+![Version](https://img.shields.io/badge/version-1.1%20(team%20setup)-63A537)
 ![Status](https://img.shields.io/badge/status-learning%20prototype-A6A6A6)
 
 > **Prototype disclaimer.** This is an AMDOR Analytics learning and research prototype. Its outputs describe statistical associations in historical data. It is **not** a clinical decision-making tool and must not be used for diagnosis, treatment or clinical instruction.
 
-This repo holds the Data Science track's pipeline for estimating, at discharge, whether a diabetes inpatient encounter is associated with a readmission **within 30 days**. It uses `diabetic_data.csv` (101,766 encounters, 49 columns, 71,518 patients) and plugs into the Data Engineering curated dataset and the AI Engineering API.
+This repo holds my Data Science pipeline for estimating, at discharge, whether a diabetes inpatient encounter is associated with a readmission **within 30 days**. It uses `diabetic_data.csv` (101,766 encounters, 49 columns, 71,518 patients) and plugs into the Data Engineering curated dataset and the AI Engineering API.
 
-## Key results (held-out test set, used once)
+## Version 1.1: the team setup
+Agreed with the Data Science track in the peer review of 17 December 2026:
+* the team's shared patient split (`data/split_assignment.csv`: 70% train, 15% validation, 15% test, seed 42), so every DS model is scored on the same patients
+* 99,343 modelling encounters (only expired or hospice discharges excluded)
+* gender and race are not model inputs, and are used only for fairness checks (41 raw inputs)
+* the team operating threshold of **0.155**
+* models compared on **validation**. The **test set stays locked** until the team's joint decision on the final model, then it is scored once.
 
-| Metric | Chosen model: XGBoost (depth 5) | 95% CI | Logistic Regression baseline |
-|---|---|---|---|
-| ROC-AUC | **0.671** | 0.658 to 0.684 | 0.662 |
-| PR-AUC (base rate 0.114) | **0.235** | 0.216 to 0.257 | 0.220 |
-| Recall at threshold 0.16 | **35.4%** | 32.9% to 37.9% | 30.4% |
-| Precision at threshold 0.16 | **22.8%** | 21.1% to 24.4% | 23.6% |
-| F1 | 0.277 | 0.258 to 0.296 | 0.266 |
-| Share of encounters flagged | 17.7% | 17.0% to 18.5% | 14.7% |
+## Comparison table (shared validation patients, 14,899 encounters)
 
-* **Test:** 19,867 encounters from 13,951 patients, with no patient overlap with training.
-* **Confusion matrix:** 800 caught, 1,463 missed, 2,714 extra follow-up calls, 14,890 correctly not flagged.
-* **Cost at an assumed 5 : 1 (missed : extra call):** 10,029 units for the model, against 11,315 for flagging nobody and 17,604 for calling everyone.
-* **Time-ordered check:** trained on earlier-registered patients and tested on later ones, ROC-AUC is 0.670 and PR-AUC 0.211, so performance holds over time.
+| Model | Owner | CV PR-AUC (train) | Validation ROC-AUC | Validation PR-AUC | Recall at 0.155 | Precision at 0.155 | Flagged |
+|---|---|---|---|---|---|---|---|
+| **XGBoost depth 5 (chosen)** | Ogheneughwe | 0.230 | **0.683** | **0.245** | 38.9% | 23.4% | 19.0% |
+| Koffi v1.0.0 (team reference) | Koffi | n/a | 0.681 | 0.243 | 41.2% | 23.6% | 19.8% |
+| XGBoost depth 3 | Ogheneughwe | 0.227 | 0.680 | 0.242 | 37.8% | 23.6% | 18.2% |
+| Random Forest | Ogheneughwe | 0.218 | 0.678 | 0.237 | 34.5% | 24.5% | 16.0% |
+| Logistic Regression (baseline) | Ogheneughwe | 0.213 | 0.672 | 0.226 | 33.0% | 24.7% | 15.2% |
+| Decision Tree depth 8 | Ogheneughwe | 0.202 | 0.652 | 0.214 | 36.0% | 21.8% | 18.8% |
+| No-skill (base rate) | | 0.114 | 0.500 | 0.114 | | | |
+
+## Key results for my chosen model (validation)
+
+| Metric | Value | 95% CI (patient bootstrap) |
+|---|---|---|
+| ROC-AUC | **0.683** | 0.667 to 0.699 |
+| PR-AUC (base rate 0.114) | **0.245** | 0.217 to 0.272 |
+| Recall at 0.155 | **38.9%** | 35.6% to 42.5% |
+| Precision at 0.155 | **23.4%** | 21.2% to 25.5% |
+| Share flagged | 19.0% (about 1 in 5) | 17.9% to 20.1% |
+
+* **On validation it caught** 660 of 1,695 readmissions within 30 days. It missed 1,035 and made 2,164 extra follow-up calls.
+* **Cost at an assumed 5 : 1 (missed : extra call):** 7,339 units for the model, against 8,475 for flagging nobody and 13,204 for calling everyone. My cost rule would pick 0.17, close to the team's 0.155.
+* **Time check:** ROC-AUC 0.683, 0.690 and 0.676 for early, middle and late patients, so performance holds over time.
+* **Calibration:** mean predicted risk 11.5% against an observed 11.4%. The largest gap across deciles is 1.2 points.
 * **Strongest associations:** prior inpatient visits, discharge disposition and diagnosis codes. These are associations, not causes.
+* **Test:** locked, so no test patient has been scored in version 1.1.
 
 ## Method
 
 ```mermaid
 flowchart LR
   A[diabetic_data.csv<br/>101,766 rows] --> B[Load with keep_default_na=False<br/>'?' = missing, 'None' = not tested]
-  B --> C[Exclude expired/hospice 2,423<br/>and invalid gender 3<br/>99,340 rows]
-  C --> D[Patient-aware split<br/>StratifiedGroupKFold, seed 42<br/>80% / 20% patients]
+  B --> C[Exclude expired/hospice 2,423<br/>99,343 rows]
+  C --> D[Team shared split<br/>70 / 15 / 15 by patient, seed 42]
   D --> E[5-fold grouped CV on train<br/>LR · DT · RF · XGBoost]
-  E --> F[Select: simplest within 1 SE<br/>of best PR-AUC]
-  F --> G[Threshold on OOF<br/>min cost at 5:1]
-  G --> H[Test once<br/>patient bootstrap 95% CI]
-  H --> I[Time-ordered check<br/>fairness · importance]
-  I --> J[Saved pipeline + predict.py<br/>for AI Engineering API]
+  E --> F[Select: simplest within 1 SE<br/>of best CV PR-AUC]
+  F --> G[Comparison table on validation<br/>team threshold 0.155]
+  G --> H[Patient-bootstrap 95% CI<br/>time thirds · fairness · importance]
+  H --> I[Saved pipeline + predict.py<br/>for AI Engineering]
+  I -.-> J[Test: once, after joint decision]
 ```
 
 ## Chart gallery
@@ -50,29 +70,30 @@ flowchart LR
 | | |
 |---|---|
 | ![](outputs/figures/01_target_distribution.png) | ![](outputs/figures/02_time_order_evidence.png) |
-| ![](outputs/figures/03_rate_by_prior_inpatient.png) | ![](outputs/figures/04_cv_model_comparison.png) |
+| ![](outputs/figures/03_rate_by_prior_inpatient.png) | ![](outputs/figures/04_comparison_validation.png) |
 | ![](outputs/figures/05_threshold_tradeoff.png) | ![](outputs/figures/07_calibration.png) |
-| ![](outputs/figures/06_test_evaluation.png) | ![](outputs/figures/08_permutation_importance.png) |
+| ![](outputs/figures/06_validation_evaluation.png) | ![](outputs/figures/08_permutation_importance.png) |
 
 ## Repo structure
 
 ```
-data/            diabetic_data.csv (raw; switch to the Data Engineering curated v1.0 when published)
+data/            diabetic_data.csv (raw), split_assignment.csv (team shared split, by Koffi)
 notebooks/       Hospital_Readmission_DS_Pipeline.ipynb  (executed, Run all ready)
-src/             readmit_features.py (feature builder used inside the saved model), predict.py (API helper)
-outputs/         figures/, models/, metrics.json, confidence_intervals.csv, experiment_table.csv,
-                 cv_folds.csv, threshold_table.csv, fairness.csv, permutation_importance.csv,
-                 time_order_check.csv, input_schema.json, sample_request.json, sample_response.json
+src/             readmit_features.py (feature builder inside the saved model), predict.py (API helper)
+outputs/         figures/, models/, metrics.json, comparison_table.csv, confidence_intervals.csv,
+                 experiment_table.csv, cv_folds.csv, threshold_table.csv, fairness.csv,
+                 permutation_importance.csv, time_order_check.csv, input_schema.json,
+                 sample_request.json, sample_response.json
 docs/            HANDOFFS.md, API_CONTRACT.md, WORK_LOG.md, EVIDENCE_PACK.md, STEP_BY_STEP_GUIDE.md
 report/          shared technical report section (to come)
 presentation/    DS slides for the shared deck (to come)
-assets/          logo and images
+assets/          AMDOR logo and social preview
 MODEL_CARD.md    requirements.txt    requirements-inference.txt (exact versions for the API)
 ```
 
 ## How to run
 
-**Google Colab:** open `notebooks/Hospital_Readmission_DS_Pipeline.ipynb`, choose Runtime, then Run all, and upload `diabetic_data.csv` when asked. The run takes about 3 minutes. The last cell downloads `readmission_ds_outputs.zip`.
+**Google Colab:** open `notebooks/Hospital_Readmission_DS_Pipeline.ipynb`, choose Runtime, then Run all, and upload `diabetic_data.csv` and `split_assignment.csv` when asked. The run takes about 3 minutes. The last cell downloads `readmission_ds_outputs.zip`.
 
 **Locally:**
 ```bash
@@ -81,6 +102,8 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/Hospital_Readmissi
 python src/predict.py outputs/sample_request.json     # score one encounter with the saved model
 ```
 
+**Final test:** after the team's joint decision, set `RUN_FINAL_TEST = True` in section 13.2 and run it once.
+
 ## Decisions and traps
 
 | Trap | Decision |
@@ -88,21 +111,27 @@ python src/predict.py outputs/sample_request.json     # score one encounter with
 | `"?"` is the missing marker | Treated as missing. Specialty and diagnosis get an explicit "Missing" group |
 | `"None"` in `A1Cresult` and `max_glu_serum` means not tested | Kept as a real level. pandas would otherwise turn it into NaN |
 | `examide`, `citoglipton` constant, `weight` 96.9% missing | Dropped |
-| `payer_code` 39.6% missing, drifts with file order | Dropped (*to agree with DS track*) |
-| `race` is a sensitive attribute | Not a model input, used only for the fairness check (*to agree*) |
-| Expired or hospice discharges (11, 13, 14, 19, 20, 21) | Excluded, 2,423 rows (*to agree with Data Engineering*) |
-| Repeat patients | Patient-aware split, `patient_nbr` is never a feature, asserted |
-| File sorted by patient, rows within a patient in time order | No feature uses a patient's other rows. Time-ordered check added |
-| 11.4% positive class | No re-weighting, so probabilities stay usable (max calibration gap 2.0 points). The threshold handles imbalance |
+| `payer_code` 39.6% missing, drifts with file order | Dropped (agreed) |
+| `race` and `gender` are sensitive attributes | Not model inputs; used only for the fairness check (agreed) |
+| Expired or hospice discharges (11, 13, 14, 19, 20, 21) | Excluded, 2,423 rows (agreed) |
+| Repeat patients | Team split keeps every patient in one set, checked in the notebook |
+| File sorted by patient, rows within a patient in time order | No feature uses a patient's other rows. Time check by patient-number thirds |
+| 11.4% positive class | No re-weighting, so probabilities stay usable. The threshold handles imbalance |
+| Diagnosis grouping | Strack et al. (2014) groups; final choice with Data Analytics (open) |
 
 ## Limitations
 
-* Discrimination is modest (ROC-AUC 0.67). Most flags are false alarms, so the score supports prioritising follow-up, not deciding care.
-* 68% of missed readmissions had no prior inpatient stay. First-time admissions are the model's blind spot.
-* Recall is higher for under-50s (45.8%) than for 70+ (33.4%). Asian, Hispanic, Other and Missing race groups are too small to judge.
-* The 5 : 1 cost ratio is an assumption. The threshold moves from 0.24 (3 : 1) to 0.09 (10 : 1).
+* Discrimination is modest (validation ROC-AUC 0.68). Most flags are false alarms, so the score supports prioritising follow-up, not deciding care.
+* 69% of missed readmissions had no prior inpatient stay. First-time admissions are the model's blind spot.
+* Recall is higher for under-50s (57.3%) than for 50 to 69 (35.5%) and 70+ (34.3%). Asian, Hispanic, Other and Missing race groups are too small to judge.
+* Validation was in view when the team threshold was set, so its scores are slightly optimistic. The locked test set gives the final figure.
+* The 5 : 1 cost ratio is an assumption. My cost rule moves the threshold from 0.27 (3 : 1) to 0.09 (10 : 1).
 * There are no dates. Time order is inferred from file position and patient numbers.
 * The data come from historical US hospitals (Strack et al., 2014), so results may not transfer.
+
+## Version history
+* **v1.1 (17 Dec 2026):** team shared split, gender removed, threshold 0.155, validation comparison table, test locked.
+* **v1.0 (17 Dec 2026):** my own 80/20 patient split, 42 inputs including gender, threshold 0.16. On that private test set: ROC-AUC 0.671, PR-AUC 0.235. Superseded, because other DS interns were tested on different patients.
 
 ## Reference
 Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records. *BioMed Research International, 2014*, Article 781670. https://doi.org/10.1155/2014/781670
@@ -111,4 +140,4 @@ Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J.,
 **Ogheneughwe Godwin AKISE**, Data Science intern, AMDOR Analytics
 [GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe)
 
-*My contribution:* see [docs/EVIDENCE_PACK.md](docs/EVIDENCE_PACK.md). *Hand-offs to other tracks:* see [docs/HANDOFFS.md](docs/HANDOFFS.md). The Data Science component I own is marked there, and joint work names each contributor's role.
+*My contribution:* see [docs/EVIDENCE_PACK.md](docs/EVIDENCE_PACK.md). *Hand-offs to other tracks:* see [docs/HANDOFFS.md](docs/HANDOFFS.md). The shared split file is by Koffi (Data Science track).

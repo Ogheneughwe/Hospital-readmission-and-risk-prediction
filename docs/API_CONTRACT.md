@@ -1,10 +1,10 @@
 <img src="../assets/amdor_logo.png" width="160" alt="AMDOR Analytics">
 
-# AMDOR Analytics API contract: Data Science → AI Engineering (draft v1.0)
+# AMDOR Analytics API contract: Data Science → AI Engineering (v1.1, team setup)
 
 **AMDOR Analytics** · Hospital Readmission Risk Prediction
 
-**Status:** proposed by the Data Science track. Agree it with AI Engineering by Tuesday, then freeze it.
+**Status:** DS side for my v1.1 comparison model. Koffi's v1.0.0 is the team reference that AI Engineering has already checked; align the two contracts, then freeze the one for the model chosen at the joint decision.
 **Files:** `requirements-inference.txt`, `outputs/input_schema.json`, `outputs/sample_request.json`, `outputs/sample_response.json`, `outputs/models/model_config.json`, `src/predict.py`
 
 ## How AI Engineering uses it
@@ -16,20 +16,20 @@ result = predict(request_dict)       # returns the response below
 A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to `predict()`, returns 200 when `ok` is true and 422 with `errors` when it is false.
 
 ## Request
-* **Required (15):** `time_in_hospital`, `num_lab_procedures`, `num_procedures`, `num_medications`, `number_outpatient`, `number_emergency`, `number_inpatient`, `number_diagnoses`, `gender`, `age`, `admission_type_id`, `discharge_disposition_id`, `admission_source_id`, `diag_1`, `diabetesMed`
+* **Required (14):** `time_in_hospital`, `num_lab_procedures`, `num_procedures`, `num_medications`, `number_outpatient`, `number_emergency`, `number_inpatient`, `number_diagnoses`, `age`, `admission_type_id`, `discharge_disposition_id`, `admission_source_id`, `diag_1`, `diabetesMed`
 * **Optional, with defaults (27):** the 21 medication fields (default `"No"`), `max_glu_serum` and `A1Cresult` (default `"None"`, meaning not tested), `change` (default `"No"`), `medical_specialty`, `diag_2`, `diag_3` (default `"?"`, meaning unknown)
 * **Allowed values and numeric ranges** are in `input_schema.json`. IDs are integers. `age` is a band such as `"[70-80)"`.
-* **Never send** `patient_nbr`, names, race or any identifier. The model does not use them.
+* **Never send** `patient_nbr`, names, race, gender or any identifier. The model does not use them.
 
 ## Response
 ```json
 {
   "ok": true,
-  "probability_readmit_30d": 0.0554,
+  "probability_readmit_30d": 0.1046,
   "predicted_class": 0,
-  "threshold": 0.16,
+  "threshold": 0.155,
   "message": "Estimated risk is below the follow-up threshold.",
-  "model_version": "readmission-ds-v1.0",
+  "model_version": "readmission-ds-v1.1",
   "disclaimer": "AMDOR Analytics learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
 }
 ```

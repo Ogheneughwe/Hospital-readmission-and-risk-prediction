@@ -10,7 +10,6 @@
     "number_emergency",
     "number_inpatient",
     "number_diagnoses",
-    "gender",
     "age",
     "admission_type_id",
     "discharge_disposition_id",
@@ -58,13 +57,6 @@
       "type": "number",
       "minimum": 0,
       "maximum": 32
-    },
-    "gender": {
-      "type": "string",
-      "enum": [
-        "Female",
-        "Male"
-      ]
     },
     "age": {
       "type": "string",
@@ -134,6 +126,7 @@
         9,
         10,
         11,
+        13,
         14,
         17,
         20,
@@ -220,8 +213,7 @@
     "acetohexamide": {
       "type": "string",
       "enum": [
-        "No",
-        "Steady"
+        "No"
       ]
     },
     "glipizide": {
@@ -281,8 +273,7 @@
       "enum": [
         "Down",
         "No",
-        "Steady",
-        "Up"
+        "Steady"
       ]
     },
     "troglitazone": {
@@ -296,8 +287,7 @@
       "type": "string",
       "enum": [
         "No",
-        "Steady",
-        "Up"
+        "Steady"
       ]
     },
     "insulin": {
@@ -328,7 +318,8 @@
     "glimepiride-pioglitazone": {
       "type": "string",
       "enum": [
-        "No"
+        "No",
+        "Steady"
       ]
     },
     "metformin-rosiglitazone": {
@@ -364,7 +355,7 @@
   "response": {
     "probability_readmit_30d": "number 0-1",
     "predicted_class": "0 or 1",
-    "threshold": 0.16,
+    "threshold": 0.155,
     "message": "plain-language text",
     "model_version": "string",
     "disclaimer": "string"
