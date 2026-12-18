@@ -24,6 +24,7 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 | S11 | My scores on the shared folds | Koffi (DS track) | Thu | `outputs/cv_shared_folds.csv`, `outputs/model_decision_shared_folds.json` | **Ready** | Two new columns for his Table 2, same folds, paired by fold |
 | S12 | Final fit results for independent check | Koffi (DS track) | Thu | `outputs/final/`, `scripts/final_fit.py` | **Done**: reproduces exactly on Linux; within 0.0006 PR-AUC on Windows. Check mode now uses a tolerance and never overwrites the delivered model (his suggestion) | Koffi runs `final_fit.py --reproduce` on any computer |
 | S13 | Watch points for the report and decks | Koffi (DS track) | Fri | `MODEL_CARD.md` (fairness, time thirds, limitations) | **Agreed**: Koffi adds the time thirds, the gender recall gap and first-time admissions | In the shared report and decks |
+| S14 | Review of the team final work, and the one-grid-step fix to the check script | Koffi (DS track) | Fri | `Reply_to_Koffi_Final_Review.pdf`, `scripts/final_fit.py` | **Sent 18 Dec** | Koffi updates the old hand-off note, the model 1.1 test wording, the CIs (1,000 samples) and the Python version |
 
 ## 2. Hand-offs I receive
 
@@ -38,6 +39,7 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 | R7 | Shared split and reference results | Koffi (DS track) | Wed | `split_assignment.csv`, reference results, verification script | Adopted in v1.1 | **Received 17 Dec** |
 | R8 | The 4 inputs to drop and how they were chosen | Koffi (DS track) | Thu | Names and method | Checked: chosen by grouped CV on train (`max_glu_serum`, `n_drugs_changed`, `diabetesMed`, `change`; −0.0008 PR-AUC together) | **Received 17 Dec** |
 | R9 | Shared training folds and reference CV scores | Koffi (DS track) | Thu | `training_folds.csv`, `cv_reference_scores.csv`, check script | Verified (all checks pass, identical to my folds, his v1.0 reproduces). My model scored on them: `outputs/cv_shared_folds.csv` | **Received 17 Dec** |
+| R10 | Complete team final work (notebook, package, report, decks, team notes) | Koffi (DS track) | Fri | `AMDOR_Readmission_Team_Final.zip`, `DS_handoff_v1.2_final.zip` | Reviewed: model identical to my delivered file; T1 to T7 and hand-off checks pass in Python 3.11; final numbers consistent | **Received and reviewed 18 Dec** |
 
 ## 3. Count checkpoints for reconciliation (raw `diabetic_data.csv`)
 
