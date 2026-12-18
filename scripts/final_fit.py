@@ -9,9 +9,10 @@ Run in the Python 3.11 library set that AI Engineering uses:
     python scripts/final_fit.py
 The script writes the threshold to outputs/final/threshold_record.json BEFORE any test patient is loaded.
 A second run is refused unless --reproduce is given. --reproduce never touches the delivered files: it checks the
-saved model's checksum, refits into outputs/final/reproduce_check/ and compares the threshold exactly and the test
+saved model's checksum, refits into outputs/final/reproduce_check/ and compares the threshold (one grid step) and the test
 metrics within a tolerance (0.002 for ROC-AUC and PR-AUC, 0.005 for threshold metrics), because refits on other
-operating systems can differ in the fourth decimal (floating point). Suggested by Koffi, 17 Dec 2026.
+operating systems can differ in the fourth decimal (floating point). The refit threshold may differ by one grid step
+(0.005); test metrics are then compared at the recorded threshold. Suggested by Koffi, 17 and 18 Dec 2026.
 """
 import argparse, hashlib, json, platform, sys
 from pathlib import Path
@@ -41,6 +42,7 @@ VERSION = "readmission-ds-v1.2-final"
 GRID = np.round(np.arange(0.02, 0.6001, 0.005), 3)          # threshold grid, fixed in advance
 FINAL = ROOT / "outputs/final"; MDIR = FINAL / "model"; FIG = ROOT / "outputs/figures"
 LOCK = FINAL / "test_scored.json"
+THRESHOLD_TOL = 0.005 + 1e-9   # one grid step: refits on other computers can land on the neighbouring grid value
 TOL = {"roc_auc": 0.002, "pr_auc": 0.002, "recall": 0.005, "precision": 0.005, "f1": 0.005, "flag_rate": 0.005}
 # In --reproduce mode every file is written to its own folder, so the delivered model and results are never overwritten
 OUT_DIR = FINAL / "reproduce_check" if args.reproduce else FINAL
@@ -120,8 +122,12 @@ record = {"version": VERSION, "threshold": THRESHOLD, "rule": "minimum cost at 5
 rec_path = FINAL / "threshold_record.json"
 if args.reproduce:
     old = json.loads(rec_path.read_text())
-    assert old["threshold"] == THRESHOLD, f"Threshold differs: recorded {old['threshold']}, refit {THRESHOLD}"
-    print("Refit: same threshold", THRESHOLD, "| byte-identical model:", old["model_sha256"] == model_sha)
+    REFIT_THRESHOLD = THRESHOLD
+    assert abs(old["threshold"] - REFIT_THRESHOLD) <= THRESHOLD_TOL, \
+        f"Threshold differs by more than one grid step: recorded {old['threshold']}, refit {REFIT_THRESHOLD}"
+    THRESHOLD = float(old["threshold"])   # compare test metrics at the recorded (delivered) threshold, like for like
+    print(f"Refit threshold {REFIT_THRESHOLD} (recorded {THRESHOLD}, within one grid step)",
+          "| byte-identical model:", old["model_sha256"] == model_sha)
 else:
     rec_path.write_text(json.dumps(record, indent=2))
 print("Threshold fixed on validation:", THRESHOLD, val_m)
@@ -182,7 +188,8 @@ out = {"version": VERSION, "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 r
        "rows": {"train": len(tr), "validation": len(va), "test": len(te)}, "model_sha256": model_sha}
 if args.reproduce:
     diffs = {m: round(abs(out["test"][m] - recorded["test"][m]), 4) for m in TOL}
-    report = {"delivered_model_unchanged": True, "threshold_identical": True,
+    report = {"delivered_model_unchanged": True, "recorded_threshold": THRESHOLD, "refit_threshold": REFIT_THRESHOLD,
+              "threshold_within_one_grid_step": True,
               "refit_byte_identical": recorded["model_sha256"] == model_sha, "abs_differences": diffs, "tolerance": TOL,
               "within_tolerance": all(diffs[m] <= TOL[m] for m in TOL), "environment": out["environment"]}
     (OUT_DIR / "reproduce_report.json").write_text(json.dumps(report, indent=2))
