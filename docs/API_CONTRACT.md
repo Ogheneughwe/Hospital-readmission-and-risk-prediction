@@ -50,7 +50,8 @@ Error example: `{"ok": false, "errors": ["number_inpatient must be a number", "d
 ## Display rules for the app
 * Always show the disclaimer next to the result.
 * Describe the result as "estimated risk", never as "will be readmitted".
-* Show the risk as a percentage with one decimal (`risk_percent` or `display.headline`), never as "Class 0" or "Class 1", and always show the decision line next to it. The model is calibrated to within about 1.5 percentage points, so more decimals suggest false precision.
+* Show the risk as a percentage with one decimal (`risk_percent` or `display.headline`), never as "Class 0" or "Class 1", and always show the decision line next to it.
+* **Never display `probability_readmit_30d`.** It is for machines and logs only. It is rounded to four decimals, so just below the threshold it can read 0.16 while the class is 0. `risk_percent` is rounded so that it never contradicts the decision. The model is calibrated to within about 1.5 percentage points, so more decimals suggest false precision.
 * Factors shown to users must come only from the model's global importance (prior inpatient visits, discharge disposition, diagnosis group). Do not invent medical explanations.
 * Read the threshold (0.16) from the response and never hard-code it.
 
