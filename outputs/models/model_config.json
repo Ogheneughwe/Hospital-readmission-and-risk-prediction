@@ -1,6 +1,8 @@
 {
   "model_version": "readmission-ds-v1.1",
   "split": "team split_assignment.csv (train only)",
+  "reference_rate": 0.1139,
+  "reference_rate_source": "30-day readmission rate of the training patients",
   "model": "XGBoost (depth 5)",
   "threshold": 0.155,
   "threshold_source": "team agreed 17 Dec 2026",

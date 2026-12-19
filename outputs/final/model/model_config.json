@@ -3,6 +3,8 @@
   "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 raw inputs (team: the 37-input version, 41 minus 4)",
   "threshold": 0.16,
   "threshold_rule": "minimum cost at 5 : 1 (missed : extra call) on validation; grid 0.020 to 0.600 step 0.005; flag rate reported, not targeted",
+  "reference_rate": 0.1139,
+  "reference_rate_source": "30-day readmission rate of the training patients",
   "inputs": [
     "time_in_hospital",
     "num_lab_procedures",

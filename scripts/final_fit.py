@@ -206,6 +206,7 @@ allowed = {c: sorted(tr[c].astype(str).unique().tolist()) for c in
            ["age", "admission_type_id", "discharge_disposition_id", "admission_source_id", "A1Cresult"] + rf.MED_COLS}
 ranges = {c: [0, int(df[c].max() * 2)] for c in rf.RAW_NUMERIC}; ranges["time_in_hospital"] = [1, 14]
 config = {"model_version": VERSION, "model": out["model"], "threshold": THRESHOLD, "threshold_rule": record["rule"],
+          "reference_rate": round(float(tr.target.mean()), 4), "reference_rate_source": "30-day readmission rate of the training patients",
           "inputs": X_COLS, "excluded_fields": {**rf.EXCLUDED_FIELDS, **{c: "removed by grouped CV on train (team decision)" for c in rf.FINAL_DROPPED_RAW}},
           "excluded_discharge_ids": rf.EXCLUDED_DISCHARGE_IDS, "allowed_values": allowed, "numeric_ranges": ranges,
           "seed": SEED, "environment": env, "split": "team split_assignment.csv; fitted on train only"}

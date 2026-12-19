@@ -27,6 +27,7 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 | S14 | Review of the team final work, and the one-grid-step fix to the check script | Koffi (DS track) | Fri | `Reply_to_Koffi_Final_Review.pdf`, `scripts/final_fit.py` | **Sent 18 Dec** | Koffi updates the old hand-off note, the model 1.1 test wording, the CIs (1,000 samples) and the Python version |
 | S15 | Final DS packages to the other tracks (sent by Koffi for the DS track) | AI Engineering, Data Analytics, Data Engineering | Fri | `AMDOR_DS_for_AI_Engineering_Final.zip`, `AMDOR_DS_for_Data_Analytics_Final.zip`, `AMDOR_DS_for_Data_Engineering_Final.zip` (Drive, 18 Dec, 11:26 to 11:50) | **Sent 18 Dec**. Built before my review (12:12): check they carry the 4 review points and the one-grid-step script fix | AI Engineering: T1 to T7 session. Data Analytics: confirm the diagnosis groups. Data Engineering: confirm the data formats |
 | S16 | Data Science reference copy for all tracks | AI Engineering, Data Analytics, Data Engineering | Fri | Drive folder "Hospital Readmission Risk Prediction" (anyone with the link can view): README_FIRST.txt, repo snapshot, executed notebook, final package | **Ready 18 Dec** (link set; message drafted) | README_FIRST says Koffi's package stays the official hand-off; same model file (SHA-256 e0d92478…) |
+| S17 | Display fields in the API response (AI Engineering request, 19 Dec) | AI Engineering, Koffi | Sat | `src/predict.py`, `docs/API_CONTRACT.md`, `outputs/final/sample_response.json` | **Ready 19 Dec**: `risk_percent` (one decimal), `threshold_percent`, `display` and `display_text`; existing fields unchanged | App shows "Estimated 30-day readmission risk: 10.4%" with the decision line and disclaimer; Koffi adds the same fields to the team package |
 
 ## 2. Hand-offs I receive
 
@@ -61,7 +62,7 @@ This is the single place to track every hand-off the brief asks of the Data Scie
 
 | Test | Input | Expected result (final model) |
 |---|---|---|
-| T1 Happy path | `outputs/final/sample_request.json` | `ok: true`, probability 0.1044, class 0, threshold 0.16, version `readmission-ds-v1.2-final` |
+| T1 Happy path | `outputs/final/sample_request.json` | `ok: true`, probability 0.1044, class 0, threshold 0.16, version `readmission-ds-v1.2-final`; display "Estimated 30-day readmission risk: 10.4%" with "Below the follow-up threshold (16%)." |
 | T2 Missing required field | Remove `diag_1` | `ok: false`, "missing field: diag_1" |
 | T3 Out of scope | `discharge_disposition_id = 11` | `ok: false`, expired or hospice message |
 | T4 Wrong type | `number_inpatient = "abc"` | `ok: false`, "must be a number" |

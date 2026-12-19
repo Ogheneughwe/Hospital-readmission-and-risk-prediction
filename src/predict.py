@@ -55,8 +55,17 @@ def predict(record):
     flag = int(p >= th)
     msg = ("Estimated risk is at or above the follow-up threshold." if flag
            else "Estimated risk is below the follow-up threshold.")
+    # Display fields for the app (added 19 Dec 2026): rounded to one decimal, threshold read from the config
+    risk_pct, th_pct = round(100 * p, 1), round(100 * th, 1)
+    ref = CONFIG.get("reference_rate")
+    decision = (f"At or above the follow-up threshold ({th_pct:g}%): consider for follow-up." if flag
+                else f"Below the follow-up threshold ({th_pct:g}%).")
+    display = {"headline": f"Estimated 30-day readmission risk: {risk_pct:.1f}%", "decision": decision,
+               "reference": f"Average for all discharges: {100 * ref:.1f}%." if ref is not None else None}
     return {"ok": True, "probability_readmit_30d": round(p, 4), "predicted_class": flag,
             "threshold": th, "message": msg, "model_version": CONFIG["model_version"],
+            "risk_percent": risk_pct, "threshold_percent": th_pct, "display": display,
+            "display_text": " ".join([display["headline"] + "."] + [v for v in (display["decision"], display["reference"]) if v]),
             "disclaimer": DISCLAIMER}
 
 

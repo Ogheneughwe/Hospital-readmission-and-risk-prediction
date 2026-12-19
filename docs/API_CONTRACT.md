@@ -31,14 +31,25 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
   "threshold": 0.16,
   "message": "Estimated risk is below the follow-up threshold.",
   "model_version": "readmission-ds-v1.2-final",
+  "risk_percent": 10.4,
+  "threshold_percent": 16.0,
+  "display": {
+    "headline": "Estimated 30-day readmission risk: 10.4%",
+    "decision": "Below the follow-up threshold (16%).",
+    "reference": "Average for all discharges: 11.4%."
+  },
+  "display_text": "Estimated 30-day readmission risk: 10.4%. Below the follow-up threshold (16%). Average for all discharges: 11.4%.",
   "disclaimer": "Learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
 }
 ```
+**Display fields (added 19 Dec 2026, additive):** `risk_percent`, `threshold_percent`, `display` and `display_text` are ready for the app to show. The fields that existed before are unchanged, so T1 to T7 still pass on them. Above the threshold the decision line reads "At or above the follow-up threshold (16%): consider for follow-up." The reference rate (11.4%) is the training patients' 30-day readmission rate, stored as `reference_rate` in `model_config.json`.
+
 Error example: `{"ok": false, "errors": ["number_inpatient must be a number", "discharge_disposition_id is expired/hospice; out of scope for this model"]}`
 
 ## Display rules for the app
 * Always show the disclaimer next to the result.
 * Describe the result as "estimated risk", never as "will be readmitted".
+* Show the risk as a percentage with one decimal (`risk_percent` or `display.headline`), never as "Class 0" or "Class 1", and always show the decision line next to it. The model is calibrated to within about 1.5 percentage points, so more decimals suggest false precision.
 * Factors shown to users must come only from the model's global importance (prior inpatient visits, discharge disposition, diagnosis group). Do not invent medical explanations.
 * Read the threshold (0.16) from the response and never hard-code it.
 
