@@ -26,5 +26,8 @@ P.CONFIG = json.loads((P.MODEL_DIR / "model_config.json").read_text())
 test("T7 disclaimer returned", bool(P.predict(REQ)["disclaimer"]))
 r = P.predict(REQ); test("Display: one decimal + decision", r["display_text"].startswith("Estimated 30-day readmission risk: 10.4%. Below"), r["display_text"][:60] + "...")
 r = P.predict(json.loads((T / "D1_above_threshold_display.json").read_text())); test("Display: above threshold (D1)", r["predicted_class"] == 1, f"{r['risk_percent']}% {r['display']['decision']}")
+r = P.predict(json.loads((T / "D2_near_threshold_rounding.json").read_text()))
+test("Display: rounding below threshold (D2)", r["predicted_class"] == 0 and r["risk_percent"] < r["threshold_percent"],
+     f"{r['risk_percent']}% {r['display']['decision']}")
 print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")
 sys.exit(0 if ok else 1)
