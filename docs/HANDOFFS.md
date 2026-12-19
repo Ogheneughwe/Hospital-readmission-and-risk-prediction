@@ -80,17 +80,29 @@ Each message is addressed to the receiving track. In the daily update template (
 ### 5.1 To AI Engineering: contract alignment (v1.1, superseded by 5.2)
 > Hi AI Engineering team, I understand you have already checked Koffi's v1.0.0, which stays the AMDOR Data Science reference. For the joint decision I have a comparison model (v1.1) on the same shared split. Its contract has 14 required fields and 27 optional ones with defaults, and no gender or race. The response returns probability, predicted class, threshold (0.155), a message, the model version and a disclaimer. Details are in `docs/API_CONTRACT.md`. Which library versions will the service use? We will refit and re-verify under them.
 
-### 5.2 To Koffi and AI Engineering: final model
+### 5.2 To Koffi and AI Engineering: final model (superseded by 5.7)
 > Hi Koffi and AI Engineering team, the Data Science track's final readmission model is `readmission-ds-v1.2-final`: XGBoost with 38 raw inputs inside one pipeline, fitted once in the Python 3.11 set you run (scikit-learn 1.9.1, XGBoost 3.2.0). The threshold, 0.16, was set once on validation and is stored in `model_config.json`, so please read it from there and never hard-code it. The test set was scored once: ROC-AUC 0.669 (95% CI 0.654 to 0.684) and PR-AUC 0.227 (0.204 to 0.254). The sample request should return probability 0.1044. Test calls T1 to T7 are in `docs/HANDOFFS.md`.
 
-### 5.3 To Data Engineering
+### 5.3 To Data Engineering (superseded by 5.8)
 > Hi Data Engineering team, for the AMDOR curated dataset, could v0.1 and v1.0 please: (1) keep `patient_nbr` as a grouping key, (2) keep `"None"` in `A1Cresult` and `max_glu_serum` as a value meaning "not tested" rather than converting it to missing, and (3) flag expired or hospice discharges (IDs 11, 13, 14, 19, 20, 21, 2,423 rows), which the DS track has agreed to exclude? Our counts for reconciliation are in `docs/HANDOFFS.md` section 3 (99,343 modelling encounters).
 
-### 5.4 To Data Analytics
+### 5.4 To Data Analytics (superseded by 5.9)
 > Hi Data Analytics team, the Data Science track tested two diagnosis groupings (ICD-9 chapters and the Strack et al., 2014 groups). They score the same, so we would like you to choose the one that fits your dashboards. If you have no preference, we will use Strack (Circulatory, Respiratory, Digestive, Diabetes, Injury, Musculoskeletal, Genitourinary, Neoplasms, Other, Missing). Our count checkpoints are in section 3. Let me know if any of yours differ.
 
 ### 5.5 To the DS track: comparison table (v1.1, superseded by the final result)
 > Hi team, my v1.1 row is in the AMDOR comparison table on the shared split. On the 14,899 validation encounters, XGBoost (depth 5, 41 inputs, no gender) scores ROC-AUC 0.683 and PR-AUC 0.245, against 0.681 and 0.243 for Koffi's v1.0.0. At 0.155 it flags 19.0% with recall 38.9%. Time thirds: 0.683, 0.690 and 0.676. Test is still locked. Files: `outputs/comparison_table.csv`.
+
+### 5.7 To AI Engineering (copy Koffi): final package and T1 to T7 session (19 Dec)
+> Final model `readmission-ds-v1.2-final` (SHA-256 e0d92478…). Serve Koffi's official package; it and my reference copy give identical answers on all seven test inputs (T1 to T5, D1, D2). Show `risk_percent` or the headline to one decimal place; never the raw probability or "Class 0/1"; keep the decision line and disclaimer; read the threshold and reference rate from `model_config.json`. Request: a joint T1 to T7 session.
+
+### 5.8 To Data Engineering: final exclusions and counts to confirm (19 Dec)
+> The final model uses the raw `diabetic_data.csv` with the exclusions and counts in section 3. Request: confirm your curated v1.0 gives the same counts, keeps `patient_nbr` as a grouping key and keeps `"None"` as "not tested".
+
+### 5.9 To Data Analytics: final numbers for dashboards and counts to confirm (19 Dec)
+> Final test results, the Strack et al. (2014) diagnosis groups, and the display rules for any risk figure. Request: confirm your KPI counts match section 3.
+
+### 5.10 To the track lead and coordinator: Data Science status (19 Dec)
+> DS model final and validated; packages identical; outstanding: T1 to T7 session and the Data Engineering and Data Analytics count confirmations.
 
 ### 5.6 Daily update to track lead (template)
 > **[Day] update, Ogheneughwe (Data Science)**
