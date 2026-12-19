@@ -25,7 +25,7 @@
     "num_lab_procedures": {
       "type": "number",
       "minimum": 0,
-      "maximum": 264
+      "maximum": 258
     },
     "num_procedures": {
       "type": "number",
@@ -45,12 +45,12 @@
     "number_emergency": {
       "type": "number",
       "minimum": 0,
-      "maximum": 152
+      "maximum": 84
     },
     "number_inpatient": {
       "type": "number",
       "minimum": 0,
-      "maximum": 42
+      "maximum": 38
     },
     "number_diagnoses": {
       "type": "number",

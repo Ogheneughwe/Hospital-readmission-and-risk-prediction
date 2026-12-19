@@ -22,7 +22,7 @@
 * **Not for:** diagnosis, treatment or any clinical decision about a real patient. Not for patients discharged to hospice or who died (excluded from scope; the API rejects them).
 
 ## Data
-* `diabetic_data.csv`: 101,766 encounters from 71,518 patients (historical US hospitals; see Strack et al., 2014).
+* `diabetic_data.csv`: 101,766 encounters from 71,518 patients (historical US hospitals; Strack et al., 2014). UCI Machine Learning Repository, CC BY 4.0, de-identified.
 * The modelling set is 99,343 encounters from 69,990 patients after excluding 2,423 expired or hospice discharges. The positive rate is 11.4%.
 * **Not used:** `patient_nbr` (grouping key), `race` and `gender` (fairness checks only), `weight`, `payer_code`, `examide`, `citoglipton`, and the 4 inputs removed by cross-validation.
 

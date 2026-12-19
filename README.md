@@ -3,7 +3,7 @@
 # Hospital Readmission Risk Prediction
 ### Data Science track
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-455F51)
+![Python](https://img.shields.io/badge/final%20model-Python%203.11-455F51)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-pipeline-63A537)
 ![XGBoost](https://img.shields.io/badge/XGBoost-chosen%20model-D9730F)
 ![Version](https://img.shields.io/badge/version-1.2%20final-63A537)
@@ -131,6 +131,8 @@ MODEL_CARD.md    requirements.txt    requirements-inference.txt (exact versions 
 
 **Google Colab:** open `notebooks/Hospital_Readmission_DS_Pipeline.ipynb`, choose Runtime, then Run all, and upload `diabetic_data.csv` and `split_assignment.csv` when asked. The run takes about 3 minutes. The last cell downloads `readmission_ds_outputs.zip`.
 
+**Environments:** the final model was fitted and must be served and checked in **Python 3.11 with `requirements-inference.txt`** (exact versions). `requirements.txt` gives minimum versions for exploring the notebook, which ran on Python 3.13. Other set-ups can refit with small floating-point differences.
+
 **Locally:**
 ```bash
 pip install -r requirements.txt
@@ -170,7 +172,12 @@ python src/predict.py outputs/sample_request.json     # score one encounter with
 * **v1.1 (17 Dec 2026):** team shared split, gender removed, threshold 0.155, validation comparison table, test locked.
 * **v1.0 (17 Dec 2026):** my own 80/20 patient split, 42 inputs including gender, threshold 0.16. On that private test set: ROC-AUC 0.671, PR-AUC 0.235. Superseded, because other DS interns were tested on different patients.
 
+## Data source and licence
+`data/diabetic_data.csv` is the **Diabetes 130-US Hospitals for Years 1999-2008** dataset from the UCI Machine Learning Repository (Clore, Cios, DeShazo & Strack, 2014, https://doi.org/10.24432/C5230J), shared under the **Creative Commons Attribution 4.0 (CC BY 4.0)** licence, which allows sharing and adaptation with credit. It is de-identified. `outputs/models/` holds the superseded v1.1 model; the model to serve is in `outputs/final/model/`.
+
 ## Reference
+Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US hospitals for years 1999-2008* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J
+
 Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records. *BioMed Research International, 2014*, Article 781670. https://doi.org/10.1155/2014/781670
 
 ## Author

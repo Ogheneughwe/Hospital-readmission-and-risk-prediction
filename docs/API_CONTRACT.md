@@ -20,6 +20,7 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
 * **Optional, with defaults (25):** the 21 medication fields (default `"No"`), `A1Cresult` (default `"None"`, meaning not tested), `medical_specialty`, `diag_2`, `diag_3` (default `"?"`, meaning unknown)
 * **No longer used:** `max_glu_serum`, `diabetesMed` and `change` were removed by the team. If they are sent, they are ignored and do not change the score (tested).
 * **Allowed values and numeric ranges** are in `input_schema.json`. IDs are integers. `age` is a band such as `"[70-80)"`.
+* **Team rule for inputs (19 Dec 2026):** allowed categorical values are the values seen in the training patients; numeric ranges run from 0 to twice the training maximum (length of stay 1 to 14). Expired or hospice discharges (IDs 11, 13, 14, 19, 20, 21) get one clear error: "out of scope for this model".
 * **Never send** `patient_nbr`, names, race, gender or any identifier. The model does not use them.
 
 ## Response
@@ -42,7 +43,7 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
   "disclaimer": "Learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
 }
 ```
-**Display fields (added 19 Dec 2026, additive):** `risk_percent`, `threshold_percent`, `display` and `display_text` are ready for the app to show. The fields that existed before are unchanged, so T1 to T7 still pass on them. Above the threshold the decision line reads "At or above the follow-up threshold (16%): consider for follow-up." The reference rate (11.4%) is the training patients' 30-day readmission rate, stored as `reference_rate` in `model_config.json`.
+**Display fields (added 19 Dec 2026, additive):** `risk_percent`, `threshold_percent`, `display` and `display_text` are ready for the app to show. The fields that existed before are unchanged, so T1 to T7 still pass on them. Below the threshold, a risk that would round up to the threshold (for example 15.97%) is rounded down (15.9%), so the number and the decision never disagree. Above the threshold the decision line reads "At or above the follow-up threshold (16%): consider for follow-up." The reference rate (11.4%) is the training patients' 30-day readmission rate, stored as `reference_rate` in `model_config.json`.
 
 Error example: `{"ok": false, "errors": ["number_inpatient must be a number", "discharge_disposition_id is expired/hospice; out of scope for this model"]}`
 

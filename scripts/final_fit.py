@@ -50,6 +50,9 @@ OUT_MDIR = OUT_DIR / "model" if args.reproduce else MDIR
 OUT_FIG = OUT_DIR if args.reproduce else FIG
 for d in (FINAL, MDIR, FIG, OUT_DIR, OUT_MDIR):
     d.mkdir(parents=True, exist_ok=True)
+if args.reproduce and platform.python_version_tuple()[:2] != ("3", "11"):
+    print(f"Note: the final model was fitted in Python 3.11; this is Python {platform.python_version()}. "
+          "Other versions can refit slightly differently and fall outside the tolerance.")
 if args.reproduce:
     recorded = json.loads((FINAL / "final_metrics.json").read_text())
     saved_sha = hashlib.sha256((MDIR / "readmission_pipeline.joblib").read_bytes()).hexdigest()
@@ -204,7 +207,7 @@ else:
 # model config for the API helper
 allowed = {c: sorted(tr[c].astype(str).unique().tolist()) for c in
            ["age", "admission_type_id", "discharge_disposition_id", "admission_source_id", "A1Cresult"] + rf.MED_COLS}
-ranges = {c: [0, int(df[c].max() * 2)] for c in rf.RAW_NUMERIC}; ranges["time_in_hospital"] = [1, 14]
+ranges = {c: [0, int(tr[c].max() * 2)] for c in rf.RAW_NUMERIC}; ranges["time_in_hospital"] = [1, 14]   # training patients only
 config = {"model_version": VERSION, "model": out["model"], "threshold": THRESHOLD, "threshold_rule": record["rule"],
           "reference_rate": round(float(tr.target.mean()), 4), "reference_rate_source": "30-day readmission rate of the training patients",
           "inputs": X_COLS, "excluded_fields": {**rf.EXCLUDED_FIELDS, **{c: "removed by grouped CV on train (team decision)" for c in rf.FINAL_DROPPED_RAW}},
@@ -223,8 +226,13 @@ sample = {k: (int(v) if isinstance(v, (np.integer,)) else v) for k, v in va.loc[
 (OUT_DIR / "sample_request.json").write_text(json.dumps(sample, indent=2))
 (OUT_DIR / "sample_expected_probability.json").write_text(json.dumps({"probability_readmit_30d": round(float(p_va[0]), 4)}))
 
-# figure: final test evaluation (AMDOR colours, no grid)
-import matplotlib; matplotlib.use("Agg")
+# figure: final test evaluation (AMDOR colours, no grid); skipped if matplotlib is not installed (service environment)
+try:
+    import matplotlib
+except ImportError:
+    print("matplotlib not installed: figure skipped (results above are complete).")
+    sys.exit(0)
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import precision_recall_curve, roc_curve
 GREEN, ORANGE, DARK, GREY = "#63A537", "#D9730F", "#455F51", "#A6A6A6"

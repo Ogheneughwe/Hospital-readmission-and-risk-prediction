@@ -1,5 +1,5 @@
 """Prediction helper for the readmission prototype (used by the API)."""
-import json, os, sys
+import json, math, os, sys
 from pathlib import Path
 import joblib
 import pandas as pd
@@ -38,10 +38,13 @@ def validate(record):
                     errors.append(f"{f}={v} outside allowed range {lo}-{hi}")
             except (TypeError, ValueError):
                 errors.append(f"{f} must be a number")
+    out_of_scope = str(rec.get("discharge_disposition_id")) in {str(i) for i in CONFIG["excluded_discharge_ids"]}
     for f, allowed in CONFIG["allowed_values"].items():
+        if f == "discharge_disposition_id" and out_of_scope:
+            continue   # one clear reason for expired/hospice discharges (team rule, 19 Dec 2026)
         if f in rec and str(rec[f]) not in allowed:
             errors.append(f"{f}='{rec[f]}' not in allowed values")
-    if str(rec.get("discharge_disposition_id")) in {str(i) for i in rf.EXCLUDED_DISCHARGE_IDS}:
+    if out_of_scope:
         errors.append("discharge_disposition_id is expired/hospice; out of scope for this model")
     return rec, errors
 
@@ -57,6 +60,8 @@ def predict(record):
            else "Estimated risk is below the follow-up threshold.")
     # Display fields for the app (added 19 Dec 2026): rounded to one decimal, threshold read from the config
     risk_pct, th_pct = round(100 * p, 1), round(100 * th, 1)
+    if not flag and risk_pct >= th_pct:            # e.g. 15.97% would show as 16.0% next to "below 16%"
+        risk_pct = math.floor(1000 * p) / 10        # round down below the threshold (team decision, 19 Dec 2026)
     ref = CONFIG.get("reference_rate")
     decision = (f"At or above the follow-up threshold ({th_pct:g}%): consider for follow-up." if flag
                 else f"Below the follow-up threshold ({th_pct:g}%).")
