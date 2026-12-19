@@ -113,7 +113,9 @@ flowchart LR
 
 ```
 data/            diabetic_data.csv (raw); split_assignment.csv, training_folds.csv and koffi_cv_reference_scores.csv (team files, by Koffi)
-scripts/         compare_on_shared_folds.py (fold-by-fold model comparison), final_fit.py (final fit, threshold, single test score)
+scripts/         compare_on_shared_folds.py (fold-by-fold model comparison), final_fit.py (final fit, threshold, single test score),
+                 check_display.py (T1 to T7 and display checks)
+tests/inputs/    request files for the T1 to T7 session (by Koffi)
 notebooks/       Hospital_Readmission_DS_Pipeline.ipynb  (executed, Run all ready)
 src/             readmit_features.py (feature builder inside the saved model), predict.py (API helper)
 outputs/         figures/, models/, metrics.json, comparison_table.csv, confidence_intervals.csv,
@@ -139,6 +141,8 @@ pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute --inplace notebooks/Hospital_Readmission_DS_Pipeline.ipynb
 python src/predict.py outputs/sample_request.json     # score one encounter with the saved model
 ```
+
+**API checks:** `python scripts/check_display.py` runs T1 to T7 and the display checks on the final model (Python 3.11).
 
 **Final model:** `python scripts/final_fit.py` in the Python 3.11 set (`pip install -r requirements-inference.txt`). The test is already scored once and locked. `--reproduce` checks the delivered model's checksum and refits into a separate folder, comparing within a small tolerance, so it works on Windows as well as Linux.
 
