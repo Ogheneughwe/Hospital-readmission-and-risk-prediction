@@ -18,6 +18,7 @@ Rows marked **Planned** are drafted from the brief's day plan. At the end of eac
 | Sat 19 Dec (afternoon) | Done | Checked Koffi's updated official package (same model, same answers, 8 of 8 tests). Applied his repository review: rounding option B, one out-of-scope message, training-only API ranges, optional figure, Python 3.11 stated, data source and licence, v1.1 files marked superseded. Re-ran all checks | Chose option B: below the threshold, round the headline down | Python 3.11, Git, Google Drive | None | Reply to Koffi with the changes to mirror |
 | Sat 19 Dec (later) | Done | Koffi confirmed the official package now matches mine (option B mirrored, 8/8 tests on Windows, borderline D2 shows 15.9%). Added the contract rule never to display the raw probability field. Sent my reply to AI Engineering with screenshots | App shows `risk_percent`, never `probability_readmit_30d` | Git, PDF | None | Both packages give one answer |
 | Sat 19 Dec (final package) | Done | Verified Koffi's final official package: same model, 8/8 tests, identical answers to mine on all 7 test inputs. Added his D2 rounding test to my repo and check script (all checks pass) | The official package is the version to serve | Python 3.11, Git | None | Ready for the joint T1 to T7 session with AI Engineering |
+| Tue 22 Dec (correction) | Done | Corrected the input count in the documents from 37 to 40 model inputs (38 raw fields), checked against the delivered model file | Model and results unchanged; recorded result files keep their original labels | Python 3.11, Git | None | Agree the wording of the 11.4% reference with Koffi |
 | Fri: Demo | Planned | Presented my component in the individual contribution round. Contributed DS slides to the shared demo | Final limitations and next steps agreed with the DS track | PowerPoint, GitHub | None expected | Final evidence pack and work log handed in to the track lead |
 
 Hand-off details and ready-to-send messages are in [HANDOFFS.md](HANDOFFS.md).
@@ -31,7 +32,7 @@ Hand-off details and ready-to-send messages are in [HANDOFFS.md](HANDOFFS.md).
 6. Every choice by grouped CV on the training patients (shared folds), validation once for the threshold, test once at the end
 7. The 4 inputs to drop: `max_glu_serum`, `n_drugs_changed`, `diabetesMed`, `change` (chosen by CV on train)
 8. Threshold 0.16 confirmed by Koffi (0.15 is an equivalent operating point only if the coordinator asks for 1 in 5 for capacity)
-9. Final model: mine (37-input version), chosen on the shared folds; threshold 0.16 by the 5 : 1 cost rule on validation; split of work: I do the final fit, Koffi packages and checks
+9. Final model: mine (38 raw fields, 40 model inputs), chosen on the shared folds; threshold 0.16 by the 5 : 1 cost rule on validation; split of work: I do the final fit, Koffi packages and checks
 
 ## Still open
 0. Koffi to apply the four review points (hand-off note, model 1.1 test wording, one set of CIs, Python version), and confirm whether the packages sent to the other tracks need a v1.2.1 update

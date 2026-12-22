@@ -59,11 +59,11 @@ Under the team's version 1.1 rules, the choice between models is made by cross-v
 
 | Model (same 5 folds) | Mean ROC-AUC | Mean PR-AUC | Folds won vs Koffi v1.1 | Paired difference in PR-AUC |
 |---|---|---|---|---|
-| **Mine, minus Koffi's 4 inputs (37 inputs)** | 0.670 | **0.231** | 5 of 5 | +0.011 (paired p = 0.003) |
-| Mine v1.1 (41 inputs) | 0.670 | 0.230 | 5 of 5 | +0.010 (paired p = 0.019) |
+| **Mine, minus Koffi's 4 inputs (38 raw fields, 40 model inputs)** | 0.670 | **0.231** | 5 of 5 | +0.011 (paired p = 0.003) |
+| Mine v1.1 (41 raw fields, 44 model inputs) | 0.670 | 0.230 | 5 of 5 | +0.010 (paired p = 0.019) |
 | Koffi v1.0 (24 inputs) | 0.668 | 0.220 | | |
 | Koffi v1.1 (20 inputs) | 0.668 | 0.220 | | reference |
-| My logistic baseline (41 inputs) | 0.659 | 0.213 | | |
+| My logistic baseline (41 raw fields, 44 model inputs) | 0.659 | 0.213 | | |
 
 * **Under the agreed rule** (a difference larger than the 0.009 fold-to-fold spread is "clearly better"), my XGBoost is ahead by about 0.01 PR-AUC, roughly 5% in relative terms. The margin is small and only just above the line, so the **joint decision rests with the DS track**.
 * **Caution:** both models' settings were tuned on these same folds, so both CV scores carry a little optimism. On validation the gap was smaller (+0.002).

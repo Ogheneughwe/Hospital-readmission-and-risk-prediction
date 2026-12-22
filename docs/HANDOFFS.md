@@ -5,7 +5,7 @@ Hospital Readmission Risk Prediction · Ogheneughwe Godwin AKISE, Data Science t
 
 This is the single place to track every hand-off the brief asks of the Data Science track. Update the **Status** column as each one is sent or received, and record it in `WORK_LOG.md` too.
 
-> **Team position (17 Dec 2026, evening).** By the rule fixed in advance, the DS track chose my XGBoost model (37-input version, 38 raw fields) over Koffi's v1.1. I did the final fit in AI Engineering's Python 3.11 set, set the threshold once on validation (0.16) and scored the test once (ROC-AUC 0.669, PR-AUC 0.227). Koffi builds the package, confirms the numbers and runs T1 to T7 with AI Engineering. **Update, 17 Dec late:** Koffi checked the package: the saved model works on his laptop, his independent build is the same model, and the threshold stays 0.16.
+> **Team position (17 Dec 2026, evening).** By the rule fixed in advance, the DS track chose my XGBoost model (38 raw fields, 40 model inputs) over Koffi's v1.1. I did the final fit in AI Engineering's Python 3.11 set, set the threshold once on validation (0.16) and scored the test once (ROC-AUC 0.669, PR-AUC 0.227). Koffi builds the package, confirms the numbers and runs T1 to T7 with AI Engineering. **Update, 17 Dec late:** Koffi checked the package: the saved model works on his laptop, his independent build is the same model, and the threshold stays 0.16.
 
 ## 1. Hand-offs I send
 

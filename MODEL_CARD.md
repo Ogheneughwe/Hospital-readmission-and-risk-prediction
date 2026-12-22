@@ -11,7 +11,7 @@
 | Target | `readmitted == "<30"` → 1; `">30"` and `"NO"` → 0 |
 | Model | XGBoost (400 trees, depth 5, learning rate 0.05, subsample 0.8), inside one sklearn Pipeline |
 | Pipeline | `readmit_features.build_features` → median impute and scale numerics → one-hot (rare levels < 50 grouped) → XGBoost |
-| Inputs | 38 raw fields: the v1.1 inputs minus `max_glu_serum`, `diabetesMed`, `change`, and the engineered medication-change count (the team's "37-input version") |
+| Inputs | 38 raw fields: the v1.1 inputs minus `max_glu_serum`, `diabetesMed`, `change`, and the engineered medication-change count; the feature step turns them into 40 model inputs (11 numeric, 29 categorical). Earlier notes and result files call this the "37-input version", which was a counting error: one of the four removed inputs is engineered, not a raw field |
 | Threshold | **0.16**, set once on validation as the minimum cost at 5 : 1 (missed : extra call). Flag rate is reported, not targeted |
 | Artefact | `outputs/final/model/readmission_pipeline.joblib` and `model_config.json` |
 | Environment | Python 3.11.15, scikit-learn 1.9.1, XGBoost 3.2.0, pandas 3.1.2, numpy 2.4.6, joblib 1.6.0 (the set AI Engineering runs) |
@@ -71,7 +71,7 @@ Run `python scripts/final_fit.py` in the Python 3.11 set (`requirements-inferenc
 
 ## Version history
 * **v1.2-final:** 38 raw inputs, fitted in the Python 3.11 set, threshold 0.16 on validation, test scored once.
-* **v1.1:** team split, 41 inputs (gender removed), compared on validation and shared folds.
+* **v1.1:** team split, 41 raw fields (gender removed), compared on validation and shared folds.
 * **v1.0:** my own 80/20 split, 42 inputs. Superseded.
 
 ## Reference
