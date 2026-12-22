@@ -8,6 +8,7 @@
 ![XGBoost](https://img.shields.io/badge/XGBoost-chosen%20model-D9730F)
 ![Version](https://img.shields.io/badge/version-1.2%20final-63A537)
 ![Status](https://img.shields.io/badge/status-learning%20prototype-A6A6A6)
+![License](https://img.shields.io/badge/licence-MIT-455F51)
 
 > **Prototype disclaimer.** This is a learning and research prototype. Its outputs describe statistical associations in historical data. It is **not** a clinical decision-making tool and must not be used for diagnosis, treatment or clinical instruction.
 
@@ -178,6 +179,9 @@ python src/predict.py outputs/sample_request.json     # score one encounter with
 
 ## Data source and licence
 `data/diabetic_data.csv` is the **Diabetes 130-US Hospitals for Years 1999-2008** dataset from the UCI Machine Learning Repository (Clore, Cios, DeShazo & Strack, 2014, https://doi.org/10.24432/C5230J), shared under the **Creative Commons Attribution 4.0 (CC BY 4.0)** licence, which allows sharing and adaptation with credit. It is de-identified. `outputs/models/` holds the superseded v1.1 model; the model to serve is in `outputs/final/model/`.
+
+## Licence
+The code, notebook, documentation and model files in this repository are released under the [MIT licence](LICENSE), copyright © 2026 Ogheneughwe Godwin AKISE. The dataset (CC BY 4.0), the shared team files by Koffi (Data Science track) and the AMDOR Analytics branding keep their own terms, as listed in [LICENSE](LICENSE).
 
 ## Reference
 Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US hospitals for years 1999-2008* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J
