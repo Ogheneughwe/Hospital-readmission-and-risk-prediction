@@ -110,8 +110,9 @@ Every hand-off, its due date and a ready-to-send message are in [HANDOFFS.md](HA
 - [ ] `WORK_LOG.md` has entries for Monday to Friday
 - [ ] Notebook re-run on curated v1.0 and Run all passes
 - [x] Numbers match across README, MODEL_CARD and the documents
-- [ ] Numbers match in the slides and the report section
+- [x] Numbers match in the slides and the report
 - [x] Open decisions recorded as agreed (or noted as still open)
 - [x] API contract frozen and tested with AI Engineering
-- [ ] Shared report section and DS slides submitted
-- [x] Repo zip and notebook shared in Drive (refresh after the label is agreed)
+- [x] Report, summary and slides written (`report/`, `presentation/`)
+- [ ] Report and slides submitted
+- [x] Repo zip and notebook shared in Drive (refreshed 30 December)

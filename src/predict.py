@@ -66,7 +66,7 @@ def predict(record):
     decision = (f"At or above the follow-up threshold ({th_pct:g}%): consider for follow-up." if flag
                 else f"Below the follow-up threshold ({th_pct:g}%).")
     display = {"headline": f"Estimated 30-day readmission risk: {risk_pct:.1f}%", "decision": decision,
-               "reference": f"Average for all discharges: {100 * ref:.1f}%." if ref is not None else None}
+               "reference": f"30-day readmission rate in the training data: {100 * ref:.1f}%." if ref is not None else None}
     return {"ok": True, "probability_readmit_30d": round(p, 4), "predicted_class": flag,
             "threshold": th, "message": msg, "model_version": CONFIG["model_version"],
             "risk_percent": risk_pct, "threshold_percent": th_pct, "display": display,

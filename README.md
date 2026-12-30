@@ -36,7 +36,7 @@ Accuracy would mislead here. A model that always says "no readmission" is right 
 | What is most strongly associated with it? | Earlier inpatient stays. The 30-day rate rises from 8.6% with none to 26.4% with three or more | Figures 03 and 08 |
 | Which model was chosen? | My XGBoost pipeline. It led Koffi's v1.1 on all 5 shared training folds, under a rule fixed in advance | [Part 6](#part-6--method-and-decisions) |
 | How good is it on new patients? | Test, scored once: ROC-AUC **0.669** (0.654 to 0.684) and PR-AUC **0.227** (0.204 to 0.254), against 0.114 for no skill | [Part 4](#part-4--the-final-model) |
-| What does the 0.16 threshold mean in practice? | About 1 discharge in 6 is flagged. It catches 1 readmission in 3, and about 1 flag in 5 is right | Figure 09 |
+| What does the 0.16 threshold mean in practice? | About 1 discharge in 6 is flagged. It catches 1 readmission in 3, and about 1 flag in 5 is right | Figures 09 and 10 |
 | Are the probabilities usable? | Yes. Mean predicted risk is 11.2% against 11.4% observed | Figure 07 (validation) |
 | Does the app use the model correctly? | Yes. T1 to T7 all pass, each with a screenshot | [Part 7](#part-7--joint-test-with-ai-engineering) |
 
@@ -73,6 +73,10 @@ Accuracy would mislead here. A model that always says "no readmission" is right 
 | ![](outputs/figures/03_rate_by_prior_inpatient.png) | ![](outputs/figures/04_comparison_validation.png) |
 | ![](outputs/figures/05_threshold_tradeoff.png) | ![](outputs/figures/07_calibration.png) |
 | ![](outputs/figures/06_validation_evaluation.png) | ![](outputs/figures/08_permutation_importance.png) |
+| ![](outputs/figures/10_final_threshold.png) | ![](outputs/figures/11_shared_folds.png) |
+| ![](outputs/figures/12_recall_by_group.png) | |
+
+Figures 04 to 08 show version 1.1 on validation. Figures 09 to 12 show the final model and how it was chosen.
 
 ## Part 6 • Method and Decisions
 ```mermaid
@@ -208,8 +212,11 @@ python src/predict.py outputs/sample_request.json     # score one encounter with
 ## Part 10 • Documents and Repository
 **Table 6 • Project documents**
 
-| Document | Read online | PDF | Word |
+| Document | Read online | PDF | Editable |
 |---|---|---|---|
+| **Technical report** | n/a | [PDF](report/Hospital_Readmission_Technical_Report.pdf) | [Word](report/Hospital_Readmission_Technical_Report.docx) |
+| **Project summary** | n/a | [PDF](report/Hospital_Readmission_Project_Summary.pdf) | [Word](report/Hospital_Readmission_Project_Summary.docx) |
+| **Slides, with speaker notes** | n/a | [PDF](presentation/Hospital_Readmission_Slides.pdf) | [PowerPoint](presentation/Hospital_Readmission_Slides.pptx) |
 | Model card | [MODEL_CARD.md](MODEL_CARD.md) | [PDF](docs/pdf/Model_Card.pdf) | [Word](docs/word/Model_Card.docx) |
 | API contract | [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | [PDF](docs/pdf/API_Contract.pdf) | [Word](docs/word/API_Contract.docx) |
 | Evidence pack | [docs/EVIDENCE_PACK.md](docs/EVIDENCE_PACK.md) | [PDF](docs/pdf/Evidence_Pack.pdf) | [Word](docs/word/Evidence_Pack.docx) |
@@ -221,7 +228,7 @@ python src/predict.py outputs/sample_request.json     # score one encounter with
 ```
 data/            diabetic_data.csv (raw); split_assignment.csv, training_folds.csv and koffi_cv_reference_scores.csv (team files, by Koffi)
 scripts/         compare_on_shared_folds.py (fold-by-fold model comparison), final_fit.py (final fit, threshold, single test score),
-                 check_display.py (T1 to T7 and display checks)
+                 check_display.py (T1 to T7 and display checks), report_figures.py (figures 10 to 12)
 tests/inputs/    request files for the T1 to T7 session (by Koffi)
 notebooks/       Hospital_Readmission_DS_Pipeline.ipynb  (executed, Run all ready)
 src/             readmit_features.py (feature builder inside the saved model), predict.py (API helper)
@@ -231,8 +238,8 @@ outputs/         figures/, models/, metrics.json, comparison_table.csv, confiden
                  sample_request.json, sample_response.json
 docs/            HANDOFFS.md, API_CONTRACT.md, WORK_LOG.md, EVIDENCE_PACK.md, STEP_BY_STEP_GUIDE.md
                  word/ and pdf/: the same documents and the model card in the AMDOR format
-report/          shared technical report section (to come)
-presentation/    DS slides for the shared deck (to come)
+report/          technical report and project summary (Word and PDF)
+presentation/    slides with speaker notes (PowerPoint and PDF)
 assets/          header banner, logos and social preview
 MODEL_CARD.md    requirements.txt    requirements-inference.txt (exact versions for the API)
 ```
@@ -253,7 +260,7 @@ MODEL_CARD.md    requirements.txt    requirements-inference.txt (exact versions 
 | Okezie Amuzienwa Njoku, Fanta Conta, Oluchi Loveth Agbo | AI Engineering | The Streamlit app, the FastAPI service and the joint tests |
 
 **Ogheneughwe Godwin AKISE**, Data Science intern, AMDOR Analytics (AMD-2026-58859)
-[GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe) · [My evidence pack](docs/EVIDENCE_PACK.md) · [Hand-offs](docs/HANDOFFS.md)
+[GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe) · [Technical report](report/Hospital_Readmission_Technical_Report.pdf) · [My evidence pack](docs/EVIDENCE_PACK.md) · [Hand-offs](docs/HANDOFFS.md)
 
 ### Data source
 `data/diabetic_data.csv` is the **Diabetes 130-US Hospitals for Years 1999-2008** dataset from the UCI Machine Learning Repository (Clore, Cios, DeShazo & Strack, 2014, https://doi.org/10.24432/C5230J), shared under the **Creative Commons Attribution 4.0 (CC BY 4.0)** licence, which allows sharing and adaptation with credit. It is de-identified. `outputs/models/` holds the superseded v1.1 model; the model to serve is in `outputs/final/model/`.

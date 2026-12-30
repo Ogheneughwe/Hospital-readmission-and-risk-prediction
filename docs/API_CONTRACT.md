@@ -51,13 +51,13 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
   "display": {
     "headline": "Estimated 30-day readmission risk: 10.4%",
     "decision": "Below the follow-up threshold (16%).",
-    "reference": "Average for all discharges: 11.4%."
+    "reference": "30-day readmission rate in the training data: 11.4%."
   },
-  "display_text": "Estimated 30-day readmission risk: 10.4%. Below the follow-up threshold (16%). Average for all discharges: 11.4%.",
+  "display_text": "Estimated 30-day readmission risk: 10.4%. Below the follow-up threshold (16%). 30-day readmission rate in the training data: 11.4%.",
   "disclaimer": "Learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
 }
 ```
-**Display fields (added 19 Dec 2026, additive):** `risk_percent`, `threshold_percent`, `display` and `display_text` are ready for the app to show. The fields that existed before are unchanged, so T1 to T7 still pass on them. Below the threshold, a risk that would round up to the threshold (for example 15.97%) is rounded down (15.9%), so the number and the decision never disagree. Above the threshold the decision line reads "At or above the follow-up threshold (16%): consider for follow-up." The reference rate (11.4%) is the training patients' 30-day readmission rate, stored as `reference_rate` in `model_config.json` (0.1139: 7,920 of 69,538 encounters). A clearer label, "30-day readmission rate in the training data: 11.4%", is proposed and waits for the track's agreement. Until then the text above stays as it is in both packages.
+**Display fields (added 19 Dec 2026, additive):** `risk_percent`, `threshold_percent`, `display` and `display_text` are ready for the app to show. The fields that existed before are unchanged, so T1 to T7 still pass on them. Below the threshold, a risk that would round up to the threshold (for example 15.97%) is rounded down (15.9%), so the number and the decision never disagree. Above the threshold the decision line reads "At or above the follow-up threshold (16%): consider for follow-up." The reference rate (11.4%) is the training patients' 30-day readmission rate, stored as `reference_rate` in `model_config.json` (0.1139: 7,920 of 69,538 encounters). **Label change, 30 December 2026:** this package now shows "30-day readmission rate in the training data: 11.4%", because the figure comes from the training patients. The official team package and the app still show the earlier wording, "Average for all discharges: 11.4%", until they are updated. The number, the risk and the decision are the same in both.
 
 A request can break more than one rule, and each problem gets its own message. Example: `{"ok": false, "errors": ["number_inpatient must be a number", "discharge_disposition_id is expired/hospice; out of scope for this model"]}`
 

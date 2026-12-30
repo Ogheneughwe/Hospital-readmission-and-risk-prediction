@@ -196,11 +196,11 @@ These three days are drafted from the brief's day plan. Change each status to **
 
 | Heading | Detail |
 |---|---|
-| Work completed | Updated all my project documents and the README to one AMDOR format, corrected out-of-date statuses and re-ran the display checks (all pass) |
-| Decisions made | Keep the current 11.4% label until Koffi agrees the new one |
-| Tools | Word, PDF, Git, Python 3.11 |
+| Work completed | Updated all my project documents and the README to one AMDOR format. Wrote the technical report, the summary and the slides. Changed the 11.4% label in my package, re-ran the notebook (identical results) and all display checks (all pass) |
+| Decisions made | Use the accurate label now in my package, and record that the official package and the app still show the old one |
+| Tools | Word, PDF, PowerPoint, Git, Python 3.11 and 3.13 |
 | Blockers | None |
-| Hand-offs and collaboration | Repository updated |
+| Hand-offs and collaboration | Repository and shared Drive folder updated |
 
 ## Part 4 • Demo day (to confirm)
 ### Demo day (Planned)
@@ -227,10 +227,10 @@ These three days are drafted from the brief's day plan. Change each status to **
 9. Final model: mine (38 raw fields, 40 model inputs), chosen on the shared folds; threshold 0.16 by the 5 : 1 cost rule on validation; split of work: I do the final fit, Koffi packages and checks
 
 ## Part 6 • Still open
-1. Koffi: sign-off on T1 to T7, and the wording of the 11.4% label
+1. Koffi: sign-off on T1 to T7, and the new 11.4% label in the official package (then the app)
 2. Data Analytics: confirm the diagnosis groups (Strack et al., 2014 if no preference) and the KPI counts
 3. Data Engineering: confirm the counts and the data formats
 4. AI Engineering: Intern IDs for two members, and Fanta's evidence
-5. Watch points for the report: lower ROC-AUC for the latest patients (0.653) and a 7-point recall gap between women and men on test
+5. Watch points, now covered in the report: lower ROC-AUC for the latest patients (0.653) and a 7-point recall gap between women and men on test
 
 Hand-off details and messages are in [HANDOFFS.md](HANDOFFS.md).

@@ -1,1 +1,1 @@
-Brand assets: header.png (document header banner), amdor_logo.png, acctd_seal.png (accreditation seal) and social_preview.png (GitHub social preview, 1280x640).
+Brand assets: header.png (document header banner), amdor_logo.png, acctd_seal.png (accreditation seal) and social_preview.png (GitHub, LinkedIn and X, 1280x640) and social_square.png (square post, 1080x1080).

@@ -37,7 +37,7 @@
 | S5 | Comparison table row | DS track | Tue to Wed | `outputs/comparison_table.csv`, `outputs/experiment_table.csv`, `outputs/cv_folds.csv` | **Ready (v1.1)**, shared split | Same patients, metrics and threshold as Koffi's reference row |
 | S6 | Count checkpoints | Data Analytics, Data Engineering | Tue to Wed | Part 4 below | **Ready** | Counts match their KPI checkpoints and the data-quality report |
 | S7 | Daily task update | Track lead | Daily | Template 5.6 in Part 6 | Send each day | Posted by end of day |
-| S8 | DS section of the shared report and deck | Coordinator | Thu to Fri | `report/`, `presentation/` | **Not started** | Target, features, model approach, evaluation and limitations covered |
+| S8 | DS section of the shared report and deck | Coordinator | Thu to Fri | `report/` (technical report and summary, Word and PDF), `presentation/` (14 slides with notes) | **Ready 30 Dec** | Target, features, model approach, evaluation and limitations covered |
 | S9 | Final evidence pack and work log | Track lead | Fri | `docs/EVIDENCE_PACK.md`, `docs/WORK_LOG.md` | **Evidence pack ready.** Work log: Monday to Wednesday and the demo day still to confirm | Owned component and all five days completed |
 | S10 | Peer review of Koffi's package | Koffi (DS track) | Wed | `Reply_to_Koffi.pdf`, `Reply_to_Koffi_Inputs.pdf`, `Reply_to_Koffi_Folds.pdf` | **Sent 17 Dec** | Koffi agreed all points, redid the input choice on CV, adopted the 3 rules and sent the folds |
 | S11 | My scores on the shared folds | Koffi (DS track) | Thu | `outputs/cv_shared_folds.csv`, `outputs/model_decision_shared_folds.json` | **Ready** | Two new columns for his Table 2, same folds, paired by fold |
@@ -49,7 +49,7 @@
 | S17 | Display fields in the API response (AI Engineering request, 19 Dec) | AI Engineering, Koffi | Sat | `src/predict.py`, `docs/API_CONTRACT.md`, `outputs/final/sample_response.json` | **Ready 19 Dec**: `risk_percent` (one decimal), `threshold_percent`, `display` and `display_text`; existing fields unchanged | App shows "Estimated 30-day readmission risk: 10.4%" with the decision line and disclaimer; Koffi adds the same fields to the team package |
 | S18 | Tidy-ups from Koffi's repository review, and the rounding decision | Koffi, AI Engineering | Sat | `src/predict.py`, `scripts/final_fit.py`, `outputs/final/model/model_config.json`, README, data and models notes | **Done 19 Dec**: option B (round down below the threshold); one out-of-scope message; API ranges from training patients only; figure optional without matplotlib; Python 3.11 stated; data source and CC BY 4.0 licence; v1.1 files marked superseded | **Confirmed by Koffi 19 Dec:** the official package mirrors option B; 8/8 tests pass on Windows; borderline patient D2 shows 15.9% "Below the follow-up threshold (16%)". App to display `risk_percent`, never the raw probability |
 | S19 | Review of the joint integration report | Koffi, AI Engineering | Sat | `Reply_on_Joint_Integration_Report.pdf` | **Prepared 19 Dec** | Report names every member with an Intern ID and has a real screenshot for each test |
-| S20 | Source of the 11.4% reference, and a clearer label | AI Engineering, Koffi | Tue 22 Dec | `outputs/final/model/model_config.json` (`reference_rate`) | **Source confirmed**: training patients, 7,920 of 69,538. New label waits for Koffi's agreement | Same label in both packages, the app and the documents |
+| S20 | Source of the 11.4% reference, and a clearer label | AI Engineering, Koffi | Tue 22 Dec | `outputs/final/model/model_config.json` (`reference_rate`) | **Source confirmed**: training patients, 7,920 of 69,538. New label in my package since 30 Dec; the official package and the app still show the old wording | Same label in both packages, the app and the documents |
 | S21 | Repository review: input count, credits and licence | Koffi (DS track) | Tue 22 Dec | Email, 22 Dec | **Sent**; Koffi is reviewing it | 38 raw fields and 40 model inputs everywhere |
 
 ## Part 3 • Hand-offs I receive
@@ -144,7 +144,7 @@ Each message is addressed to the receiving track. In the daily update template (
 > DS model final and validated; packages identical; outstanding: T1 to T7 session and the Data Engineering and Data Analytics count confirmations.
 
 ### 5.11 To the track lead and coordinator: Data Science status (30 Dec)
-> The final model is delivered and T1 to T7 all pass in the app, with a screenshot for each test. Still open: Koffi's sign-off and the wording of the 11.4% label, the count confirmations from Data Engineering and Data Analytics, two AI Engineering Intern IDs, and the Data Science report section and slides.
+> The final model is delivered and T1 to T7 all pass in the app, with a screenshot for each test. Still open: Koffi's sign-off, the new 11.4% label in the official package and the app, the count confirmations from Data Engineering and Data Analytics, and two AI Engineering Intern IDs. My technical report, summary and slides are ready.
 
 ## Part 7 • Still open
 
@@ -152,9 +152,9 @@ Each message is addressed to the receiving track. In the daily update template (
 
 | Item | Owner | What is needed |
 |---|---|---|
-| Sign-off on T1 to T7 and the 11.4% label | Koffi | A yes or no on "30-day readmission rate in the training data: 11.4%", and the sign-off |
+| Sign-off on T1 to T7, and the 11.4% label in the official package | Koffi | The sign-off, and the same wording as my package: "30-day readmission rate in the training data: 11.4%" |
+| 11.4% label in the app | AI Engineering | Update with the official package |
 | Count confirmation (R1 to R4) | Data Engineering | Confirm the counts in Part 4 and the handling rules in message 5.3 |
 | Count confirmation and diagnosis groups (R5) | Data Analytics | Confirm the KPI counts and the Strack groups |
 | Intern IDs and Fanta's evidence | AI Engineering | Complete the contribution table in the team documentation |
 | Notebook for the five-model comparison (R13) | Nkechika Julian Nnodiogu | Share the notebook with its outputs |
-| Report section and slides (S8) | Ogheneughwe Godwin AKISE | Write them in this format |

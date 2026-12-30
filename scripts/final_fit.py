@@ -172,7 +172,7 @@ missed = te[(te.target == 1) & (te.pred == 0)]; caught = te[(te.target == 1) & (
 
 env = {"python": platform.python_version(), "scikit-learn": sklearn.__version__, "xgboost": xgboost.__version__,
        "pandas": pd.__version__, "numpy": np.__version__, "joblib": joblib.__version__}
-out = {"version": VERSION, "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 raw inputs (team: the 37-input version, 41 minus 4)",
+out = {"version": VERSION, "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 raw fields, 40 model inputs",
        "inputs": X_COLS, "dropped_inputs": rf.FINAL_DROPPED_RAW + rf.FINAL_DROPPED_ENGINEERED,
        "environment": env, "threshold": THRESHOLD, "threshold_rule": record["rule"],
        "cv_shared_folds_this_env": {"pr_auc": round(float(cv.pr_auc.mean()), 4), "roc_auc": round(float(cv.roc_auc.mean()), 4),

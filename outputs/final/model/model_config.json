@@ -1,6 +1,6 @@
 {
   "model_version": "readmission-ds-v1.2-final",
-  "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 raw inputs (team: the 37-input version, 41 minus 4)",
+  "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 raw fields, 40 model inputs",
   "threshold": 0.16,
   "threshold_rule": "minimum cost at 5 : 1 (missed : extra call) on validation; grid 0.020 to 0.600 step 0.005; flag rate reported, not targeted",
   "reference_rate": 0.1139,
