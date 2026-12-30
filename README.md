@@ -257,7 +257,9 @@ MODEL_CARD.md    requirements.txt    requirements-inference.txt (exact versions 
 | **Ogheneughwe Godwin AKISE** | Data Science | The final model: candidate models, feature step, XGBoost pipeline, final fit, threshold record, API contract and display fields |
 | KOUAME Koffi Fidèle | Data Science | Shared split and folds, the model-choice rule, models 1.0 and 1.1, independent rebuild, official package |
 | Nkechika Julian Nnodiogu | Data Science | Independent five-model comparison (entry received, notebook to be added) |
-| Okezie Amuzienwa Njoku, Fanta Conta, Oluchi Loveth Agbo | AI Engineering | The Streamlit app, the FastAPI service and the joint tests |
+| Okezie Amuzienwa Njoku | AI Engineering | Designed and built the Streamlit app, the FastAPI service and the model connection |
+| Fanta Conta | AI Engineering | Tested the model and API independently, compared the results with Okezie's, and reviewed the documentation |
+| Oluchi Loveth Agbo | AI Engineering | Ran the joint tests, checked the T3 and T4 error messages in Swagger, and linked the two teams |
 
 **Ogheneughwe Godwin AKISE**, Data Science intern, AMDOR Analytics (AMD-2026-58859)
 [GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe) · [Technical report](report/Hospital_Readmission_Technical_Report.pdf) · [My evidence pack](docs/EVIDENCE_PACK.md) · [Hand-offs](docs/HANDOFFS.md)
