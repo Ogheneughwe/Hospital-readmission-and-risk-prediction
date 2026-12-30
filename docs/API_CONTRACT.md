@@ -1,13 +1,27 @@
 <p align="center"><img src="../assets/header.png" width="100%" alt="AMDOR Analytics, Intermediate Data Science Internship"></p>
 
-# API contract: Data Science → AI Engineering (final model)
+**API CONTRACT • DATA SCIENCE TO AI ENGINEERING**
 
-Hospital Readmission Risk Prediction
+# Hospital Readmission Risk: API Contract
+### What the app sends, what the model returns and how to show it
 
-**Status:** contract for the Data Science track's final model, `readmission-ds-v1.2-final` (team decision, 17 Dec 2026). Koffi builds the package and runs tests T1 to T7 with AI Engineering.
-**Files:** `requirements-inference.txt` (Python 3.11 set), `outputs/final/model/readmission_pipeline.joblib`, `outputs/final/model/model_config.json`, `outputs/final/input_schema.json`, `outputs/final/sample_request.json`, `outputs/final/sample_response.json`, `src/predict.py`, `src/readmit_features.py`
+> This is the agreed interface between the Data Science model and the AI Engineering service: 38 request fields, one response, and the rules for showing a risk on screen. Learning and research prototype, not a clinical decision tool.
 
-## How AI Engineering uses it
+**From** Ogheneughwe Godwin AKISE (AMD-2026-58859), Data Science track · **Model** `readmission-ds-v1.2-final` · **Updated** 30 December 2026
+
+#### Outline
+* **Part 1** Files in the contract
+* **Part 2** How AI Engineering uses it
+* **Part 3** Request (38 fields)
+* **Part 4** Response
+* **Part 5** Joint test status
+* **Part 6** Display rules for the app
+* **Part 7** Environment
+
+## Part 1 • Files in the contract
+`requirements-inference.txt` (Python 3.11 set), `outputs/final/model/readmission_pipeline.joblib`, `outputs/final/model/model_config.json`, `outputs/final/input_schema.json`, `outputs/final/sample_request.json`, `outputs/final/sample_response.json`, `src/predict.py`, `src/readmit_features.py`
+
+## Part 2 • How AI Engineering uses it
 ```python
 import sys; sys.path.insert(0, "src")
 from predict import predict          # loads outputs/final/model once (READMISSION_MODEL_DIR can override)
@@ -15,7 +29,7 @@ result = predict(request_dict)       # returns the response below
 ```
 A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to `predict()`, returns 200 when `ok` is true and 422 with `errors` when it is false.
 
-## Request (38 fields)
+## Part 3 • Request (38 fields)
 * **Required (13):** `time_in_hospital`, `num_lab_procedures`, `num_procedures`, `num_medications`, `number_outpatient`, `number_emergency`, `number_inpatient`, `number_diagnoses`, `age`, `admission_type_id`, `discharge_disposition_id`, `admission_source_id`, `diag_1`
 * **Optional, with defaults (25):** the 21 medication fields (default `"No"`), `A1Cresult` (default `"None"`, meaning not tested), `medical_specialty`, `diag_2`, `diag_3` (default `"?"`, meaning unknown)
 * **No longer used:** `max_glu_serum`, `diabetesMed` and `change` were removed by the team. If they are sent, they are ignored and do not change the score (tested).
@@ -23,7 +37,7 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
 * **Team rule for inputs (19 Dec 2026):** allowed categorical values are the values seen in the training patients; numeric ranges run from 0 to twice the training maximum (length of stay 1 to 14). Expired or hospice discharges (IDs 11, 13, 14, 19, 20, 21) get one clear error: "out of scope for this model".
 * **Never send** `patient_nbr`, names, race, gender or any identifier. The model does not use them.
 
-## Response
+## Part 4 • Response
 ```json
 {
   "ok": true,
@@ -43,11 +57,14 @@ A FastAPI route can wrap this directly: `POST /predict` passes the JSON body to 
   "disclaimer": "Learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
 }
 ```
-**Display fields (added 19 Dec 2026, additive):** `risk_percent`, `threshold_percent`, `display` and `display_text` are ready for the app to show. The fields that existed before are unchanged, so T1 to T7 still pass on them. Below the threshold, a risk that would round up to the threshold (for example 15.97%) is rounded down (15.9%), so the number and the decision never disagree. Above the threshold the decision line reads "At or above the follow-up threshold (16%): consider for follow-up." The reference rate (11.4%) is the training patients' 30-day readmission rate, stored as `reference_rate` in `model_config.json`.
+**Display fields (added 19 Dec 2026, additive):** `risk_percent`, `threshold_percent`, `display` and `display_text` are ready for the app to show. The fields that existed before are unchanged, so T1 to T7 still pass on them. Below the threshold, a risk that would round up to the threshold (for example 15.97%) is rounded down (15.9%), so the number and the decision never disagree. Above the threshold the decision line reads "At or above the follow-up threshold (16%): consider for follow-up." The reference rate (11.4%) is the training patients' 30-day readmission rate, stored as `reference_rate` in `model_config.json` (0.1139: 7,920 of 69,538 encounters). A clearer label, "30-day readmission rate in the training data: 11.4%", is proposed and waits for the track's agreement. Until then the text above stays as it is in both packages.
 
-Error example: `{"ok": false, "errors": ["number_inpatient must be a number", "discharge_disposition_id is expired/hospice; out of scope for this model"]}`
+A request can break more than one rule, and each problem gets its own message. Example: `{"ok": false, "errors": ["number_inpatient must be a number", "discharge_disposition_id is expired/hospice; out of scope for this model"]}`
 
-## Display rules for the app
+## Part 5 • Joint test status
+AI Engineering serves this contract through FastAPI and Streamlit. Tests T1 to T7 all pass (session on 19 December 2026; T3 and T4 rerun in Swagger on 22 December). See [HANDOFFS.md](HANDOFFS.md), Part 5.
+
+## Part 6 • Display rules for the app
 * Always show the disclaimer next to the result.
 * Describe the result as "estimated risk", never as "will be readmitted".
 * Show the risk as a percentage with one decimal (`risk_percent` or `display.headline`), never as "Class 0" or "Class 1", and always show the decision line next to it.
@@ -55,5 +72,5 @@ Error example: `{"ok": false, "errors": ["number_inpatient must be a number", "d
 * Factors shown to users must come only from the model's global importance (prior inpatient visits, discharge disposition, diagnosis group). Do not invent medical explanations.
 * Read the threshold (0.16) from the response and never hard-code it.
 
-## Environment
+## Part 7 • Environment
 Python 3.11 with scikit-learn 1.9.1, XGBoost 3.2.0, pandas 3.1.2, numpy 2.4.6 and joblib 1.6.0 (`requirements-inference.txt`). The model was saved in exactly this set, so it loads without a refit.
